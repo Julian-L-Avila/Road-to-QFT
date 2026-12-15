@@ -1,0 +1,156 @@
+\section{How We Learn Together: Methodology \& Weekly Workflow}
+\label{sec:methodology}
+
+Self-studying Quantum Field Theory alongside work, applications, or university
+commitments succeeds only when the methodology is \emph{explicit, lightweight,
+and resilient}. Rather than passive lecture-watching or solitary reading, we
+operate as a \textbf{graduate research seminar} in which every fellow reads a
+curated core, solves at least one anchor problem, and rotates weekly leadership
+roles.
+
+\subsection{\texorpdfstring{Weekly Time Budget ($5.5\;\mathrm{h}$ Target / %
+  $4.0\;\mathrm{h}$ Floor)}{Weekly Time Budget (5.5 h Target / 4.0 h Floor)}}
+
+Our baseline pledge is \textbf{at least 4 hours every week}, with a normal
+operating target of \textbf{$5.5$--$6.0$ hours per week}
+(\cref{tab:time-budget}).
+Whenever exams, travel, or graduate application deadlines strike, a fellow
+explicitly declares a \emph{Floor Week} ($4.0\;\mathrm{h}$) rather than skipping
+the session---preserving continuity across all 48 weeks.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.22}
+  \begin{tabularx}{\textwidth}{@{}l c c X@{}}
+    \toprule
+    \textbf{Activity Block} & \textbf{Standard} & \textbf{Floor} &
+    \textbf{Concrete Deliverable Before/During Seminar} \\
+    \midrule
+    1.\ Active Reading \& Notes & $2.0\;\mathrm{h}$ & $1.5\;\mathrm{h}$ &
+      Read assigned core pages ($15$--$25$ pp.); reconstruct key steps on
+      blank paper; log 1 open question. \\
+    2.\ Milestone Problem Work & $1.75\;\mathrm{h}$ & $1.0\;\mathrm{h}$ &
+      Solve the weekly \emph{Anchor Problem} (Floor) plus role-specific
+      extension problem (Standard). \\
+    3.\ Live Dual-Lens Seminar & $1.75\;\mathrm{h}$ & $1.5\;\mathrm{h}$ &
+      30m Lens~A + 30m Lens~B + 25m Bridge Synthesis + 15m problem audit and
+      next-week role handoff. \\
+    \midrule
+    \textbf{Weekly Total} & \textbf{$5.5\;\mathrm{h}$} &
+      \textbf{$4.0\;\mathrm{h}$} &
+      \textbf{Consistent momentum ($220$--$275\;\mathrm{h}/\mathrm{yr}$)} \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Weekly time allocation showing standard and busy-week floor modes.}
+  \label{tab:time-budget}
+\end{table}
+
+\subsection{Rotating Weekly Roles in the Dual-Lens Seminar}
+
+Nobody can prepare graduate-level presentations on \emph{both} operator
+algebras and loop calculations every single week in 5--6 hours. Instead, all
+fellows read the shared core ($\sim 15$ pages) and attempt the weekly Anchor
+Problem, while \textbf{three rotating roles} divide deep preparation:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=4pt]
+  \item \textcolor{LensAColor}{\textbf{Structural Lead (Lens A --- Algebraic \&
+    Geometric):}} Prepares a crisp 30-minute board or tablet derivation of the
+    week's mathematical architecture---definitions, assumptions, geometric
+    meaning, and where naive textbook manipulations fail.
+  \item \textcolor{LensBColor}{\textbf{Effective \& Calculational Lead (Lens B
+    --- Symmetry \& EFT):}} Prepares a 30-minute physical and computational
+    walkthrough---symmetry constraints, dimensional scaling, functional or
+    diagrammatic technique, and a complete solution to the weekly problem.
+  \item \textcolor{BridgeColor}{\textbf{Bridge Scribe \& Peer Reviewer:}}
+    Moderates the 25-minute \emph{Dual-Lens Synthesis} using the week's Bridge
+    Question, typesets a concise 2--4 page summary into the repository using
+    \texttt{templates/weekly-session.tex}, and reviews submitted problem PRs.
+\end{enumerate}
+
+\paragraph{Scaling to Cohort Size $N$.}
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+  \item \textbf{$N = 3$ fellows:} Exact $1:1$ cyclic rotation every week
+    ($A \to B \to \text{Scribe} \to A$); every fellow leads each role 16 times.
+  \item \textbf{$N = 4$ fellows:} Add a fourth role, \emph{Problem Critic \&
+    Counterexample Hunter}, who stress-tests derivations with $0+1\mathrm{D}$
+    toy models, boundary cases, and sign/convention audits.
+  \item \textbf{$N = 2$ fellows:} Fellow~1 takes Lens~A, Fellow~2 takes Lens~B,
+    and they co-author the 1-page Bridge box together during the final 20
+    minutes of the meeting, swapping lenses every week.
+  \item \textbf{$N \ge 5$ fellows:} Pair a Lead with a Co-Reviewer on Lens~A
+    and Lens~B, keeping live presentations tight and interactive.
+\end{itemize}
+
+\subsection{Anatomy of the Live Weekly Session (90--105 Minutes)}
+
+\begin{milestonebox}{Standard Weekly Seminar Protocol}
+  \small
+  \begin{description}[leftmargin=2.4cm,style=nextline,itemsep=2pt]
+    \item[\texttt{00--05 min}] \textbf{Check-In \& Convention Lock:} Verify
+      metric signature---we standardize on $\eta_{\mu\nu} =
+      \mathrm{diag}(+1,-1,-1,-1)$ for Lens~A/Schwartz/Peskin comparisons while
+      noting Weinberg's $(-,+,+,+)$ sign translations explicitly!
+    \item[\texttt{05--35 min}] \textbf{Lens A Presentation (Structural Lead):}
+      Definitions, geometric/algebraic setup, and key theorem proof sketch.
+      Peers interrupt freely to test every hidden hypothesis.
+    \item[\texttt{35--65 min}] \textbf{Lens B Presentation (EFT/Calc Lead):}
+      Physical motivation, scaling/symmetry argument, functional or perturbative
+      derivation, and worked Anchor Problem walkthrough.
+    \item[\texttt{65--90 min}] \textbf{Dual-Lens Synthesis (Bridge Scribe):}
+      Group resolves the week's \emph{Bridge Question} on a shared board and
+      dictates the 5-bullet synthesis box for the repository notes.
+    \item[\texttt{90--105 min}] \textbf{Problem Audit \& Next-Week Handoff:}
+      Compare individual problem attempts, flag unresolved subtleties in an
+      Issue, and rotate roles for Week~$k+1$.
+  \end{description}
+\end{milestonebox}
+
+\subsection{Five Cognitive Habits for Mastering QFT}
+
+Transitioning from undergraduate coursework to M.Sc./Ph.D.\ research requires
+upgrading \emph{how} we read and calculate:
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=3pt]
+  \item \textbf{The Blank-Sheet Reconstruction Rule:} Never read more than
+    3--4 pages of a QFT text with your pen down. Close the book, take a blank
+    sheet, and reconstruct the derivation from memory. Wherever your pen
+    freezes is the exact concept to bring to the weekly seminar.
+  \item \textbf{The $0+1\mathrm{D}$ and $0\mathrm{D}$ Toy-Model Reflex:} Before
+    tackling a path integral, Schwinger--Dyson equation, Faddeev--Popov
+    determinant, or RG step in $d=3+1$ dimensions, test the exact identity on a
+    finite-dimensional Gaussian/Grassmann integral ($d=0$) or the quantum
+    harmonic/anharmonic oscillator ($d=0+1$).
+  \item \textbf{The Dimension \& Symmetry Audit:} Before evaluating any
+    algebraic expression, audit its mass dimension ($[\Lag]=4$, $[\phi]=1$,
+    $[\psi]=3/2$, $[A_\mu]=1$), its $\SL(2,\C)$ spinor index structure, and its
+    $C,P,T$ and internal symmetry transformation properties.
+  \item \textbf{The Smearing \& Localization Sanity Check:} Whenever an
+    expression looks ill-defined---$\delta^{(3)}(\bm{0})$, $\hat{\phi}(x)^2$,
+    unitary equivalence of free and interacting vacua---ask Lens~A's question:
+    \emph{``What happens when we smear against a test function $f \in
+    \Schwartz(\Mink)$ and restrict to a bounded causal diamond $O$?''}
+  \item \textbf{Quarter-End Capstone Synthesis (Weeks 12, 24, 36, 48):} Every
+    12th week pauses new reading. We consolidate notes, clear our backlog of
+    subtle questions, and solve one multi-part Capstone Problem uniting the
+    quarter's structural theorems with an explicit EFT calculation.
+\end{enumerate}
+
+\subsection{\texorpdfstring{Repository Workflow (\texttt{road-to-qft})}%
+  {Repository Workflow (road-to-qft)}}
+
+Our Git repository serves as our collective external brain and future graduate
+portfolio:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Shared Macros:} All \LaTeX{} notes import
+    \texttt{common/\allowbreak qft-macros.sty} so spinor groups, Wightman
+    distributions, and EFT functionals share uniform notation across all 48
+    weeks.
+  \item \textbf{Branch \& PR Rhythm:} For Week~\texttt{XX}, the Scribe and
+    Fellows open a short feature branch
+    (\texttt{q1/\allowbreak week-03-clifford}), compile cleanly via
+    \texttt{make check}, and merge after a 5-minute peer review.
+  \item \textbf{No Guilt, High Standards:} A crisp 2-page note containing one
+    rock-solid proof, one complete calculation, and one honest ``Open
+    Subtlety'' box beats 15 pages of transcribed textbook prose.
+\end{itemize}

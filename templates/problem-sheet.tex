@@ -1,0 +1,67 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=2.4cm,headheight=23pt]{geometry}
+\usepackage{qft-macros}
+\usepackage{fancyhdr}
+
+\newcommand{\QuarterNum}{I}
+\newcommand{\WeekNum}{01}
+\newcommand{\AuthorName}{[Fellow Name]}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedGray}%
+  Road to QFT $\cdot$ Quarter~\QuarterNum, Week~\WeekNum\ Problem Sheet}
+\fancyhead[R]{\small\color{MutedGray}\AuthorName}
+\fancyfoot[C]{\small\color{MutedGray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\setlength{\parskip}{0.4em}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\begin{milestonebox}{Quarter~\QuarterNum\ $\cdot$ Week~\WeekNum\ Problem
+Solution --- \AuthorName}
+  \small
+  \textbf{Conventions:} $\eta_{\mu\nu} = \mathrm{diag}(+1,-1,-1,-1)$,
+  $\hbar = c = 1$, $\varepsilon_{0123} = +1$.
+\end{milestonebox}
+
+\section{Anchor Problem Statement}
+
+\begin{exercise}[Exterior Forms vs.\ Effective Maxwell Operators]
+  Let $F = \frac{1}{2} F_{\mu\nu}\, \dd x^\mu \wedge \dd x^\nu \in
+  \Lambda^2(\Mink)$ on Minkowski space $(\Mink,\eta)$.
+  \begin{enumerate}[label=(\alph*),leftmargin=1.8em,itemsep=2pt]
+    \item Compute $\star F$ explicitly in terms of $\bm{E}$ and $\bm{B}$, and
+      evaluate the two Lorentz-invariant 4-forms $F \wedge \star F$ and
+      $F \wedge F$.
+    \item Determine the mass dimension and $P$, $T$, $C$ parities of both
+      invariants, and determine the mass dimension $[c_{\mathrm{EH}}]$ of the
+      leading non-linear Euler--Heisenberg correction $c_{\mathrm{EH}}
+      (F_{\mu\nu}F^{\mu\nu})^2$ in an effective action below scale $\Lambda =
+      m_e$.
+  \end{enumerate}
+\end{exercise}
+
+\section{Pre-Calculation Audit}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Dimension Check:} $[\Act] = M^0 \implies [\Lag] = M^4$. Since
+    $[\dd^4 x] = M^{-4}$ and $[F_{\mu\nu}] = M^2$, we must have
+    $[(F_{\mu\nu}F^{\mu\nu})^2] = M^8$ and therefore $[c_{\mathrm{EH}}] =
+    M^{-4} \sim 1/m_e^4$.
+  \item \textbf{Symmetry \& Parity Check:} Under spatial parity $P$:
+    $\bm{E} \mapsto -\bm{E}$ and $\bm{B} \mapsto +\bm{B}$, so $\bm{E}^2 -
+    \bm{B}^2$ is $P$-even ($0^+$) whereas $\bm{E}\cdot\bm{B}$ is $P$-odd
+    ($0^-$).
+\end{itemize}
+
+\section{Solution}
+
+Write out the self-contained blank-sheet derivation here. Flag any step where
+boundary terms, smoothness, or topological triviality ($H^2_{\mathrm{dR}}(\Mink)
+= 0$) are invoked.
+
+\end{document}

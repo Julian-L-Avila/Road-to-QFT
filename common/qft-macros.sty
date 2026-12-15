@@ -1,0 +1,178 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{qft-macros}[2026/12/14 Road to QFT Shared Macros and Styles]
+
+% --- Core Typography & Encoding ---------------------------------------------
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{newpxtext}
+\RequirePackage{amsmath,amsthm,mathtools}
+\RequirePackage[smallerops]{newpxmath}
+\RequirePackage{bm}
+\RequirePackage{mathrsfs}
+\RequirePackage{slashed}
+\RequirePackage{microtype}
+
+% --- Layout, Tables, Lists & Graphics ---------------------------------------
+\RequirePackage{xcolor}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{longtable}
+\RequirePackage{array}
+\RequirePackage{enumitem}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit,backgrounds}
+\RequirePackage[most]{tcolorbox}
+
+% --- Color Palette (Dual-Lens Academic Theme) -------------------------------
+\definecolor{LensAColor}{HTML}{1B365D}
+\definecolor{LensABg}{HTML}{F2F5FA}
+\definecolor{LensBColor}{HTML}{8C3B1A}
+\definecolor{LensBBg}{HTML}{FDF6F2}
+\definecolor{BridgeColor}{HTML}{165B4C}
+\definecolor{BridgeBg}{HTML}{F1F8F6}
+\definecolor{AccentSlate}{HTML}{2C3E50}
+\definecolor{MutedGray}{HTML}{64748B}
+\definecolor{RuleGray}{HTML}{CBD5E1}
+
+% --- Hyperlinks & Smart Cross-References ------------------------------------
+\RequirePackage{xurl}
+\RequirePackage[unicode]{hyperref}
+\hypersetup{%
+  colorlinks=true,%
+  linkcolor=LensAColor,%
+  citecolor=BridgeColor,%
+  urlcolor=LensBColor,%
+  pdfborder={0 0 0}%
+}
+\RequirePackage[nameinlink,noabbrev]{cleveref}
+
+% --- Dual-Lens Callout Boxes ------------------------------------------------
+\newtcolorbox{lensabox}[1][]{%
+  enhanced,%
+  breakable,%
+  colback=LensABg,%
+  colframe=LensAColor,%
+  boxrule=0.6pt,%
+  leftrule=3.2pt,%
+  arc=2pt,%
+  left=8pt,right=8pt,top=6pt,bottom=6pt,%
+  fonttitle=\bfseries\small,%
+  title={Lens A (Algebraic \& Geometric)%
+    \if\relax\detokenize{#1}\relax\else\ --- #1\fi}%
+}
+
+\newtcolorbox{lensbbox}[1][]{%
+  enhanced,%
+  breakable,%
+  colback=LensBBg,%
+  colframe=LensBColor,%
+  boxrule=0.6pt,%
+  leftrule=3.2pt,%
+  arc=2pt,%
+  left=8pt,right=8pt,top=6pt,bottom=6pt,%
+  fonttitle=\bfseries\small,%
+  title={Lens B (Symmetry \& Effective Field Theory)%
+    \if\relax\detokenize{#1}\relax\else\ --- #1\fi}%
+}
+
+\newtcolorbox{bridgebox}[1][]{%
+  enhanced,%
+  breakable,%
+  colback=BridgeBg,%
+  colframe=BridgeColor,%
+  boxrule=0.6pt,%
+  leftrule=3.2pt,%
+  arc=2pt,%
+  left=8pt,right=8pt,top=6pt,bottom=6pt,%
+  fonttitle=\bfseries\small,%
+  title={Dual-Lens Synthesis%
+    \if\relax\detokenize{#1}\relax\else\ --- #1\fi}%
+}
+
+\newtcolorbox{milestonebox}[1][]{%
+  enhanced,%
+  breakable,%
+  colback=white,%
+  colframe=AccentSlate,%
+  boxrule=0.7pt,%
+  arc=2pt,%
+  left=8pt,right=8pt,top=6pt,bottom=6pt,%
+  fonttitle=\bfseries\small,%
+  title={#1}%
+}
+
+% --- Theorem Environments ---------------------------------------------------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{axiom}[theorem]{Axiom}
+\newtheorem{exercise}{Exercise}[section]
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% --- Differential & Calculus Macros -----------------------------------------
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\pdv}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\fdv}[2]{\frac{\delta #1}{\delta #2}}
+\newcommand{\fslash}[1]{\slashed{#1}}
+
+% --- Spacetime, Clifford & Lie Group Macros ---------------------------------
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Mink}{\mathbb{R}^{1,3}}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\Pin}{\mathrm{Pin}}
+\newcommand{\Spin}{\mathrm{Spin}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Ugrp}{\mathrm{U}}
+\newcommand{\ISO}{\mathrm{ISO}}
+\newcommand{\Poincare}{\mathcal{P}}
+\newcommand{\UPoincare}{\widetilde{\mathcal{P}}}
+\newcommand{\Lie}[1]{\mathfrak{#1}}
+
+% --- Operator Algebras, Hilbert Spaces & Distributions ----------------------
+\newcommand{\Hilb}{\mathcal{H}}
+\newcommand{\Fock}{\mathcal{F}}
+\newcommand{\Alg}{\mathcal{A}}
+\newcommand{\Bound}{\mathcal{B}}
+\newcommand{\Schwartz}{\mathscr{S}}
+\newcommand{\TempDist}{\mathscr{S}'}
+\newcommand{\Wightman}{\mathcal{W}}
+\newcommand{\Dom}{\mathrm{Dom}}
+\newcommand{\Spec}{\mathrm{Spec}}
+\newcommand{\Supp}{\mathrm{supp}}
+\newcommand{\WF}{\mathrm{WF}}
+\newcommand{\Aut}{\mathrm{Aut}}
+
+% --- States, Correlators & Ordering -----------------------------------------
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+\newcommand{\bra}[1]{\langle #1 \rvert}
+\newcommand{\braket}[2]{\langle #1 \vert #2 \rangle}
+\newcommand{\vev}[1]{\langle #1 \rangle}
+\newcommand{\normord}[1]{\mathopen{:}#1\mathclose{:}}
+\newcommand{\timeord}{\mathrm{T}}
+
+% --- Actions, Functionals, RG & Gauge Theory --------------------------------
+\newcommand{\Lag}{\mathcal{L}}
+\newcommand{\Act}{S}
+\newcommand{\Seff}{S_{\mathrm{eff}}}
+\newcommand{\Geff}{\Gamma}
+\newcommand{\PartZ}{\mathcal{Z}}
+\newcommand{\ConnW}{\mathcal{W}}
+\newcommand{\MSbar}{\overline{\mathrm{MS}}}
+\newcommand{\Order}{\mathcal{O}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\ind}{ind}
+\newcommand{\BRST}{\mathrm{BRST}}

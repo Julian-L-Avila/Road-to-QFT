@@ -1,0 +1,192 @@
+\section{Why a Dual-Lens Route? Vision \& Architecture}
+\label{sec:vision}
+
+As recent Physics B.Sc.\ graduates aiming for M.Sc.\ and Ph.D.\ research, we
+already share a solid foundation: Lagrangian and Hamiltonian mechanics,
+covariant electrodynamics, special relativity, and Hilbert-space quantum
+mechanics at the level of Sakurai or Shankar. Yet the leap from undergraduate
+quantum mechanics to Quantum Field Theory (QFT) is notoriously treacherous.
+
+Most self-study groups fail for one of two opposite reasons:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt]
+  \item \textbf{The Purely Recipe-Driven Trap:} Racing into divergent loop
+    integrals and ad-hoc $\gamma$-matrix identities by Month~2, while leaving
+    unanswered \emph{what a spinor geometrically is}, \emph{why fields cannot
+    be pointwise operators}, \emph{what Haag's theorem implies for the
+    interaction picture}, and \emph{why subtracting infinities works}.
+  \item \textbf{The Purely Axiomatic Trap:} Spending a year on unbounded
+    operator domains and locally convex topologies without ever computing a
+    cross section, a Wilsonian $\beta$-function, a Goldstone pion coupling, or
+    a chiral anomaly---arriving at graduate seminars unable to calculate.
+\end{enumerate}
+
+Our program resolves this tension by refusing to choose one half of the subject
+over the other. Instead, every module pairs \textbf{two complementary lenses}
+that illuminate the same physics from below (rigorous mathematical structure)
+and from above (symmetry, scale hierarchy, and functional methods).
+
+\subsection{The Two Complementary Paradigms}
+
+\begin{lensabox}[Bottom-Up Structural Architecture]
+  \textbf{Core Philosophy:} Quantum fields are smeared \emph{operator-valued
+  distributions} $\hat{\phi}(f)$ acting on Hilbert spaces or organized into
+  local nets $\Alg(O)$ of bounded observables on causal spacetime regions.
+  Symmetries enter via projective unitary representations of spacetime covering
+  groups, and spinors emerge organically from Clifford algebras $\Cl(1,3)$ and
+  $\Spin^+(1,3) \cong \SL(2,\C)$ bundles rather than ad-hoc matrix ans\"atze.
+
+  \smallskip
+  \textbf{Structural Spine:}
+  \begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]
+    \item \emph{Spacetime \& Spin Geometry:} Coordinate-free Minkowski
+      geometry, exterior forms, $\Cl(1,3)$, $\Spin^+(1,3)$, and spinor bundles
+      \cite{naberGeometryMinkowski2012,vazRochaCliffordSpinors2016,%
+      lounestoCliffordAlgebrasSpinors2001,rodriguesCliffordBundle2010}.
+    \item \emph{Representation Theory:} Bargmann's theorem and Wigner's
+      classification of unitary irreducible representations (UIRs) of
+      $\UPoincare = \Mink \rtimes \SL(2,\C)$ by mass and spin/helicity
+      \cite{woitQuantumTheoryGroups2017,weinbergQuantumTheoryFields2013}.
+    \item \emph{Algebraic \& Axiomatic Quantization:} Bosonic Weyl and
+      fermionic CAR algebras, Fock space, GNS construction, Wightman axioms,
+      CPT \& Spin--Statistics, Haag's theorem, and Haag--Kastler local nets
+      \cite{schwarzQMQFTAlgebraicGeometric2024,%
+      duncanConceptualFrameworkQFT2012,haagLocalQuantumPhysics1996,%
+      streaterWightmanPCT2000}.
+    \item \emph{Curved Backgrounds \& pAQFT:} Bogoliubov transformations,
+      Unruh KMS states, Epstein--Glaser causal renormalization, and
+      perturbative algebraic QFT (pAQFT) on globally hyperbolic manifolds
+      \cite{birrellDaviesCurvedSpace1984,waldQFTCurvedSpacetime1994,%
+      rejznerPAQFT2016}.
+  \end{itemize}
+\end{lensabox}
+
+\begin{lensbbox}[Modern Conceptual \& Scale-Ordered Paradigm]
+  \textbf{Core Philosophy:} A QFT is not necessarily an ultimate theory of
+  arbitrarily short distances; it is the most general \emph{low-energy
+  effective description} consistent with locality, unitarity, cluster
+  decomposition, and the spacetime and internal symmetries relevant at energy
+  scale $E \ll \Lambda$. Functional integrals, generating functionals, and
+  renormalization-group flows organize observables by scaling dimension.
+
+  \smallskip
+  \textbf{Conceptual \& Calculational Spine:}
+  \begin{itemize}[leftmargin=1.3em,itemsep=1pt,topsep=2pt]
+    \item \emph{Symmetry-Dictated Actions \& Functional Methods:} Power
+      counting, generating functionals $\PartZ[J]$ and $\ConnW[J]$, the 1PI
+      effective action $\Geff[\phi_{\mathrm{cl}}]$, background field method,
+      and Schwinger--Dyson/Ward identities
+      \cite{weinbergQuantumTheoryFields2013,ryderQuantumFieldTheory2008,%
+      altlandSimonsCondensedMatterFT2010,schwartzQFTSM2014}.
+    \item \emph{Wilsonian Renormalization \& EFT:} Integrating out UV shells,
+      RG flows, fixed points, relevant/marginal/irrelevant operators,
+      dimensional regularization, $\MSbar$, matching, and decoupling
+      \cite{polchinskiEffectiveLagrangians1992,manoharIntroEFT2018,%
+      burgessIntroEFT2020,weinbergQFTVol2_1996}.
+    \item \emph{Non-Abelian Gauge Theories \& SSB:} Yang--Mills theory,
+      Faddeev--Popov ghosts, BRST cohomology, asymptotic freedom, Goldstone's
+      theorem, and the Higgs mechanism
+      \cite{weinbergQFTVol2_1996,ryderQuantumFieldTheory2008,schwartzQFTSM2014}.
+    \item \emph{Anomalies \& Effective Lagrangians:} Chiral perturbation theory
+      (CCWZ coset construction), Adler--Bell--Jackiw anomalies, Fujikawa's
+      measure Jacobian, Standard Model anomaly cancellation, and gravity as an
+      EFT \cite{weinbergQFTVol2_1996,bilalAnomalies2008}.
+  \end{itemize}
+\end{lensbbox}
+
+\subsection{How the Two Lenses Interlock Across Four Quarters}
+
+Rather than studying Lens~A and Lens~B in isolation, our curriculum
+synchronizes them across four 12-week quarters so that every physical milestone
+is anchored by a mathematical theorem on one side and an explicit calculation
+on the other (\cref{fig:dual-lens-arch}).
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+    font=\footnotesize,
+    >=Latex,
+    boxA/.style={
+      draw=LensAColor, fill=LensABg, rounded corners=2pt,
+      line width=0.7pt, text width=4.55cm, align=left,
+      inner sep=5.5pt, minimum height=1.75cm
+    },
+    boxB/.style={
+      draw=LensBColor, fill=LensBBg, rounded corners=2pt,
+      line width=0.7pt, text width=4.55cm, align=left,
+      inner sep=5.5pt, minimum height=1.75cm
+    },
+    bridge/.style={
+      draw=BridgeColor, fill=BridgeBg, rounded corners=2pt,
+      line width=0.7pt, text width=3.95cm, align=center,
+      inner sep=4.5pt, minimum height=1.55cm
+    },
+    hdr/.style={font=\small\bfseries, align=center}
+  ]
+    % Column Headers
+    \node[hdr, text=LensAColor] at (-5.35, 0.9)
+      {LENS A\\[-1pt]{\scriptsize Algebraic \& Geometric}};
+    \node[hdr, text=BridgeColor] at (0, 0.9)
+      {DUAL-LENS BRIDGE\\[-1pt]{\scriptsize Weekly Synthesis}};
+    \node[hdr, text=LensBColor] at (5.35, 0.9)
+      {LENS B\\[-1pt]{\scriptsize Symmetry \& EFT}};
+
+    % Quarter I
+    \node[boxA] (A1) at (-5.35, -0.45)
+      {\textbf{Q1: Spin \& Poincar\'e UIRs}\\
+       Forms, $\Cl(1,3)$, $\Spin^+(1,3)$, Bargmann \& Wigner little groups.};
+    \node[bridge] (M1) at (0, -0.45)
+      {\textbf{Bridge I (Wks 1--12)}\\
+       Why Wigner helicity $h=\pm 1$ forces gauge redundancy.};
+    \node[boxB] (B1) at (5.35, -0.45)
+      {\textbf{Q1: Symmetry Actions}\\
+       Natural units, power counting, Noether I/II, $C,P,T$ building blocks.};
+
+    % Quarter II
+    \node[boxA] (A2) at (-5.35, -2.55)
+      {\textbf{Q2: Algebras \& Axioms}\\
+       $\TempDist(\Mink)$, Weyl/CAR, GNS, Wightman, CPT, Haag--Kastler.};
+    \node[bridge] (M2) at (0, -2.55)
+      {\textbf{Bridge II (Wks 13--24)}\\
+       Tube analyticity $\leftrightarrow$ Wick rotation; LSZ \& spectral $Z$.};
+    \node[boxB] (B2) at (5.35, -2.55)
+      {\textbf{Q2: Functional Methods}\\
+       Path integrals, $\PartZ[J]$, $\ConnW[J]$, 1PI $\Geff[\phi]$, tree QED.};
+
+    % Quarter III
+    \node[boxA] (A3) at (-5.35, -4.65)
+      {\textbf{Q3: Causal pAQFT}\\
+       Wavefront sets, diagonal extension, Epstein--Glaser $S(g)$.};
+    \node[bridge] (M3) at (0, -4.65)
+      {\textbf{Bridge III (Wks 25--36)}\\
+       Scaling degree ambiguities $\leftrightarrow$ EFT counterterms.};
+    \node[boxB] (B3) at (5.35, -4.65)
+      {\textbf{Q3: Wilsonian RG \& EFT}\\
+       UV shell integration, $\beta(g)$, $\MSbar$, heavy-field matching.};
+
+    % Quarter IV
+    \node[boxA] (A4) at (-5.35, -6.75)
+      {\textbf{Q4: Bundles \& Curved QFT}\\
+       Principal connections, index theory, Bogoliubov, Unruh KMS.};
+    \node[bridge] (M4) at (0, -6.75)
+      {\textbf{Bridge IV (Wks 37--48)}\\
+       Index/cohomology $\leftrightarrow$ BRST, anomalies \& GR EFT.};
+    \node[boxB] (B4) at (5.35, -6.75)
+      {\textbf{Q4: Gauge, SSB \& ChPT}\\
+       Yang--Mills, ghosts, BRST, Higgs, ChPT cosets, ABJ anomaly.};
+
+    % Horizontal Bridge Arrows
+    \foreach \i in {1,2,3,4} {
+      \draw[<->, thick, BridgeColor] (A\i.east) -- (M\i.west);
+      \draw[<->, thick, BridgeColor] (M\i.east) -- (B\i.west);
+    }
+    % Vertical Progression Arrows
+    \foreach \i/\j in {1/2,2/3,3/4} {
+      \draw[->, thick, LensAColor] (A\i.south) -- (A\j.north);
+      \draw[->, thick, LensBColor] (B\i.south) -- (B\j.north);
+    }
+  \end{tikzpicture}
+  \caption{Synchronized Dual-Lens architecture across the 48-week program.
+  Vertical arrows trace structural and calculational progression; horizontal
+  arrows denote the weekly synthesis connecting both viewpoints.}
+  \label{fig:dual-lens-arch}
+\end{figure}

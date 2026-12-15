@@ -1,0 +1,317 @@
+\section{The 48-Week Synchronized Dual-Lens Curriculum}
+\label{sec:curriculum}
+
+Starting from our shared Physics B.Sc.\ core, we do \emph{not} postpone QFT for
+a year of isolated pure-mathematics courses. Instead, differential forms,
+Clifford and Lie algebras, tempered distributions, operator algebras, and fibre
+bundles are introduced \textbf{just-in-time} inside four 12-week quarters,
+immediately paired with the physical symmetries and effective actions they
+govern. Full week-by-week readings and deliverables appear in
+\texttt{SYLLABUS.md} in the repository.
+
+% ----------------------------------------------------------------------------
+\subsection{Quarter I (Weeks 1--12): Spacetime, Spin Geometry \& Symmetries}
+
+Quarter~I builds the kinematics of relativistic fields from first principles.
+We banish ad-hoc $\gamma$-matrix gymnastics by constructing spinors from
+Clifford algebras $\Cl(1,3)$ and $\Spin^+(1,3) \cong \SL(2,\C)$, classify all
+elementary relativistic particles via Wigner's little groups, and use symmetry
+and dimensional power counting to write down the most general classical
+effective Lagrangians (\cref{tab:q1}).
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \renewcommand{\arraystretch}{1.24}
+  \begin{tabularx}{\textwidth}{@{}l X X@{}}
+    \toprule
+    \textbf{Weeks} &
+    \textcolor{LensAColor}{\textbf{Lens A (Algebraic \& Geometric)}} &
+    \textcolor{LensBColor}{\textbf{Lens B (Symmetry \& EFT)}} \\
+    \midrule
+    \textbf{01--02} &
+      Coordinate-free Minkowski space $(\Mink,\eta)$, causal cones,
+      $\mathrm{O}(1,3)$ components, exterior forms $\Lambda^\bullet(\Mink)$ \&
+      Hodge $\star$ \cite{naberGeometryMinkowski2012}. &
+      Natural units ($\hbar=c=1$), engineering dimensions, locality, Maxwell
+      action $-\frac{1}{4}F_{\mu\nu}F^{\mu\nu}$ vs.\ $\dd F=0$, $\dd\star F=
+      \star J$ \cite{scheckClassicalFieldTheory2012}. \\
+    \textbf{03--04} &
+      Clifford algebras $\Cl(1,3)$ vs.\ $\Cl(3,1)$, $\Pin(1,3)$, double cover
+      $\Spin^+(1,3)\cong\SL(2,\C)$
+      \cite{vazRochaCliffordSpinors2016,lounestoCliffordAlgebrasSpinors2001}. &
+      Lorentz invariants, naive operator power counting ($d\le 4$ vs.\
+      $1/\Lambda^{d-4}$), failure of single-particle RQM \& Klein paradox
+      \cite{weinbergQuantumTheoryFields2013,thallerDiracEquation2010}. \\
+    \textbf{05--06} &
+      Algebraic vs.\ classical Weyl, Majorana, and Dirac spinors; bilinear
+      covariants \& Fierz identities; spinor bundles on $\Mink$
+      \cite{vazRochaCliffordSpinors2016,rodriguesCliffordBundle2010}. &
+      Constructing all Lorentz-invariant spin-$0$ and spin-$1/2$ Lagrangian
+      terms up to $d=6$ (Dirac vs.\ Majorana mass, Yukawa, 4-fermion EFT). \\
+    \textbf{07--08} &
+      Matrix Lie groups, Lie algebras, exponential map, projective unitary
+      representations on rays, Bargmann's central-extension theorem
+      \cite{woitQuantumTheoryGroups2017,hallQuantumTheoryMathematicians2013}. &
+      Noether's First Theorem, canonical vs.\ Belinfante--Rosenfeld symmetric
+      $T^{\mu\nu}$ (link to spin connection), internal $\Ugrp(1)/\SU(N)$
+      currents
+      \cite{scheckClassicalFieldTheory2012,ryderQuantumFieldTheory2008}. \\
+    \textbf{09--10} &
+      Wigner's classification of UIRs of $\UPoincare$: massive little group
+      $\SU(2)$ (spin $s$) and massless little group $\ISO(2)$ (helicity $h$)
+      \cite{weinbergQuantumTheoryFields2013,woitQuantumTheoryGroups2017}. &
+      Why massless $h=\pm 1$ cannot sit in a covariant four-vector $A_\mu$
+      without gauge redundancy $A_\mu \sim A_\mu + \partial_\mu\alpha$; Proca
+      vs.\ Maxwell EFT. \\
+    \textbf{11} &
+      Discrete automorphisms of $\Pin(1,3)$ and $\UPoincare$: intrinsic $P$,
+      antiunitary $T$, and charge conjugation $C$ on spinor spaces. &
+      $C$, $P$, $CP$, and $T$ selection rules in effective Lagrangians; preview
+      of Noether's Second Theorem for local gauge symmetries. \\
+    \textbf{12} &
+      \multicolumn{2}{p{0.85\textwidth}@{}}{\textbf{Quarter I Capstone:}
+      \emph{Derive the $(1/2,0)\oplus(0,1/2)$ spinor representations from
+      $\Cl(1,3)$, classify $m>0$ and $m=0$ Poincar\'e states, and write the
+      complete $C,P,T$-audited $d\le 6$ effective Lagrangian for a scalar, a
+      fermion, and a $\Ugrp(1)$ gauge field.}} \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Quarter I synchronized modules (Weeks 1--12).}
+  \label{tab:q1}
+\end{table}
+
+% ----------------------------------------------------------------------------
+\subsection{Quarter II (Weeks 13--24): %
+  Operator Algebras \& Functional Integrals}
+
+Quarter~II constructs quantum fields through both foundational lenses at once:
+as smeared operator-valued distributions and local operator algebras on one
+side, and as Euclidean/Lorentzian generating functionals and 1PI effective
+actions on the other (\cref{tab:q2}).
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \renewcommand{\arraystretch}{1.24}
+  \begin{tabularx}{\textwidth}{@{}l X X@{}}
+    \toprule
+    \textbf{Weeks} &
+    \textcolor{LensAColor}{\textbf{Lens A (Algebraic \& Geometric)}} &
+    \textcolor{LensBColor}{\textbf{Lens B (Symmetry \& EFT)}} \\
+    \midrule
+    \textbf{13--14} &
+      Schwartz space $\Schwartz(\Mink)$, tempered distributions $\TempDist$,
+      nuclear smearing $\hat{\phi}(f)$, bosonic/fermionic Fock spaces
+      $\Fock_\pm(\Hilb_1)$
+      \cite{hassaniMathematicalPhysics2013,%
+      schwarzQMQFTAlgebraicGeometric2024}. &
+      From $0+1\mathrm{D}$ QM path integrals to scalar functional integrals;
+      free generating functional $\PartZ_0[J]$ and Feynman propagator
+      $\Delta_F(x-y)$
+      \cite{weinbergQuantumTheoryFields2013,ryderQuantumFieldTheory2008}. \\
+    \textbf{15--16} &
+      Weyl algebra of CCR, CAR $C^*$-algebra, positive linear states $\omega$,
+      and the Gelfand--Naimark--Segal (GNS) construction
+      \cite{schwarzQMQFTAlgebraicGeometric2024,haagLocalQuantumPhysics1996}. &
+      Grassmann algebras \& Berezin integration for fermions; connected
+      functional $\ConnW[J]=-i\ln\PartZ[J]$ and Wick's theorem from Gaussian
+      sources
+      \cite{altlandSimonsCondensedMatterFT2010,ryderQuantumFieldTheory2008}. \\
+    \textbf{17--18} &
+      Cluster decomposition \& Weinberg's causal field theorem: how Wigner
+      particles + locality force microcausality $[\hat{\phi}(x),\hat{\phi}(y)]
+      _\mp=0$ for $(x-y)^2<0$ \cite{weinbergQuantumTheoryFields2013}. &
+      Legendre transform to the 1PI quantum effective action
+      $\Geff[\phi_{\mathrm{cl}}]$; tree-level vs.\ loop expansion in $\hbar$;
+      the Background Field Method \cite{weinbergQFTVol2_1996}. \\
+    \textbf{19--20} &
+      Wightman axioms, forward-tube analyticity of $\Wightman_n$, and structural
+      proofs of the \textbf{CPT} and \textbf{Spin--Statistics} theorems
+      \cite{duncanConceptualFrameworkQFT2012,streaterWightmanPCT2000}. &
+      Rigorous justification of Wick rotation from tube analyticity;
+      Schwinger--Dyson equations and Ward--Takahashi identities via functional
+      measures \cite{schwartzQFTSM2014}. \\
+    \textbf{21--22} &
+      \textbf{Haag's Theorem} (failure of global unitary interaction picture in
+      infinite volume) and \textbf{Haag--Kastler local nets} $O \mapsto
+      \Alg(O)$
+      \cite{duncanConceptualFrameworkQFT2012,haagLocalQuantumPhysics1996}. &
+      LSZ reduction formula, K\"all\'en--Lehmann spectral representation
+      ($0 \le Z < 1$), optical theorem, and unitarity cuts
+      \cite{weinbergQuantumTheoryFields2013,%
+      schwarzQMQFTAlgebraicGeometric2024}. \\
+    \textbf{23} &
+      Haag--Ruelle scattering concepts and inclusive cross sections without
+      infrared-unsafe wavefunctions \cite{schwarzQMQFTAlgebraicGeometric2024}. &
+      Tree-level scattering amplitudes \& cross sections in Yukawa theory and
+      QED ($e^+e^-\to\mu^+\mu^-$, Compton scattering)
+      \cite{schwartzQFTSM2014}. \\
+    \textbf{24} &
+      \multicolumn{2}{p{0.85\textwidth}@{}}{\textbf{Quarter II Capstone:}
+      \emph{Prove K\"all\'en--Lehmann spectral positivity, trace how Wightman
+      analyticity validates Euclidean path integrals, compute $\Geff[\phi]$ to
+      1-loop determinant form, and evaluate a complete polarized QED tree cross
+      section.}} \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Quarter II synchronized modules (Weeks 13--24).}
+  \label{tab:q2}
+\end{table}
+
+% ----------------------------------------------------------------------------
+\subsection{Quarter III (Weeks 25--36): Wilsonian RG, EFT \& Perturbative AQFT}
+
+Quarter~III demystifies ultraviolet and infrared infinities completely. Lens~B
+reveals renormalization physically as scale separation and Wilsonian RG flow,
+while Lens~A proves mathematically that UV divergences are simply ill-defined
+pointwise products of distributions on the lightcone diagonal---resolved
+cleanly without cutoffs via Epstein--Glaser causal extension (\cref{tab:q3}).
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \renewcommand{\arraystretch}{1.24}
+  \begin{tabularx}{\textwidth}{@{}l X X@{}}
+    \toprule
+    \textbf{Weeks} &
+    \textcolor{LensAColor}{\textbf{Lens A (Algebraic \& Geometric)}} &
+    \textcolor{LensBColor}{\textbf{Lens B (Symmetry \& EFT)}} \\
+    \midrule
+    \textbf{25--26} &
+      Why $\Delta_F(x)^2$ diverges: singular support, Fourier decay, and
+      wavefront sets $\WF(\Delta_F)$ satisfying H\"ormander's product criterion
+      for $x\neq 0$ \cite{rejznerPAQFT2016,fewsterRejznerAQFT2019}. &
+      Wilsonian RG: integrating out momentum shells $\Lambda/b < |k| < \Lambda$;
+      RG flow in theory space, fixed points, relevant/marginal/irrelevant
+      operators \cite{altlandSimonsCondensedMatterFT2010,%
+      polchinskiEffectiveLagrangians1992}. \\
+    \textbf{27--28} &
+      Steinmann scaling degree of distributions and continuous extension to the
+      coincidence diagonal $x_1=\dots=x_n$ (renormalization without $\infty -
+      \infty$) \cite{rejznerPAQFT2016,zeidlerQFT1_2006}. &
+      1-loop divergences in $\lambda\phi^4$, dimensional regularization
+      ($d=4-\varepsilon$), $\MSbar$ counterterms, and renormalized perturbation
+      theory \cite{weinbergQuantumTheoryFields2013,schwartzQFTSM2014}. \\
+    \textbf{29--30} &
+      \textbf{Epstein--Glaser causal perturbation theory}: building local
+      $S(g)$ inductively from causal factorization $S(g_1+g_2)=S(g_2)S(g_1)$
+      with adiabatic switching $g\in C_c^\infty$ \cite{rejznerPAQFT2016}. &
+      1-loop QED: vacuum polarization, electron self-energy, vertex function,
+      Ward identity $Z_1=Z_2$, and Schwinger's anomalous magnetic moment
+      $(g-2)/2 = \alpha/(2\pi)$
+      \cite{weinbergQuantumTheoryFields2013,schwartzQFTSM2014}. \\
+    \textbf{31--32} &
+      Algebraic renormalization group: classifying finite diagonal-extension
+      ambiguities and matching them 1-to-1 with local Lagrangian counterterms
+      \cite{rejznerPAQFT2016}. &
+      Callan--Symanzik equations, $\beta$-functions, anomalous dimensions
+      $\gamma_\phi$, running couplings, and QED Landau pole vs.\ UV completion
+      \cite{weinbergQFTVol2_1996,altlandSimonsCondensedMatterFT2010}. \\
+    \textbf{33--34} &
+      Short-distance structure of local algebras and the Operator Product
+      Expansion (OPE) $\Alg_i(x)\Alg_j(0)\sim \sum_k C_{ij}^k(x)\Alg_k(0)$
+      \cite{weinbergQFTVol2_1996,haagLocalQuantumPhysics1996}. &
+      Top-down \& bottom-up EFT: Applequist--Carazzone decoupling, integrating
+      out heavy fields at tree \& 1-loop level, Euler--Heisenberg \& Fermi EFTs,
+      field redefinitions \cite{manoharIntroEFT2018,burgessIntroEFT2020}. \\
+    \textbf{35} &
+      Infrared problem in QED via algebraic states / $L$-functionals and
+      non-Fock coherent photon sectors
+      \cite{schwarzQMQFTAlgebraicGeometric2024,haagLocalQuantumPhysics1996}. &
+      Soft bremsstrahlung, Sudakov logarithms, and the Bloch--Nordsieck / KLN
+      cancellation of IR divergences in inclusive observables
+      \cite{weinbergQuantumTheoryFields2013,schwartzQFTSM2014}. \\
+    \textbf{36} &
+      \multicolumn{2}{p{0.85\textwidth}@{}}{\textbf{Quarter III Capstone:}
+      \emph{Compute the 1-loop $\beta$-function of $\lambda\phi^4$ three ways
+      (Wilsonian shell RG, $\MSbar$, and Epstein--Glaser scaling-degree
+      extension) and match a two-scalar UV theory onto a low-energy
+      $\phi^6/\Lambda^2$ EFT.}} \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Quarter III synchronized modules (Weeks 25--36).}
+  \label{tab:q3}
+\end{table}
+
+% ----------------------------------------------------------------------------
+\subsection{Quarter IV (Weeks 37--48): %
+  Gauge Theories, Anomalies \& Curved Space}
+
+Quarter~IV brings both paths to full research maturity: principal-bundle
+geometry meets non-Abelian BRST quantization and asymptotic freedom; algebraic
+state breaking meets Goldstone/ChPT cosets and the Higgs mechanism; index
+geometry meets chiral anomalies; and locally covariant AQFT meets the Unruh
+effect and effective quantum gravity (\cref{tab:q4}).
+
+\begin{table}[htbp]
+  \centering
+  \footnotesize
+  \renewcommand{\arraystretch}{1.24}
+  \begin{tabularx}{\textwidth}{@{}l X X@{}}
+    \toprule
+    \textbf{Weeks} &
+    \textcolor{LensAColor}{\textbf{Lens A (Algebraic \& Geometric)}} &
+    \textcolor{LensBColor}{\textbf{Lens B (Symmetry \& EFT)}} \\
+    \midrule
+    \textbf{37--38} &
+      Compact Lie algebras $\Lie{su}(N)$, roots/weights, principal $G$-bundles,
+      Ehresmann connection $A$, curvature $F=\dd A+A\wedge A$, Bianchi identity
+      $D_A F=0$ \cite{scheckClassicalFieldTheory2012,georgiLieAlgebras2018,%
+      bickSteffenTopologyGeometry2005}. &
+      Non-Abelian Yang--Mills action, gauge orbits, Gribov ambiguity preview,
+      functional gauge fixing, Faddeev--Popov determinant \& anticommuting
+      ghosts \cite{weinbergQFTVol2_1996,ryderQuantumFieldTheory2008}. \\
+    \textbf{39--40} &
+      \textbf{BRST cohomology}: nilpotent differential $s^2=0$, ghost grading,
+      and physical Hilbert space as cohomology $\ker Q_\BRST / \mathrm{im}\,
+      Q_\BRST$ \cite{weinbergQFTVol2_1996,schwarzQFTTopology1993}. &
+      Slavnov--Taylor identities, background-field Yang--Mills 1-loop
+      $\beta$-function $\beta(g)=-\frac{g^3}{16\pi^2}(\frac{11}{3}C_A-
+      \frac{4}{3}T_F n_f)$, and \textbf{Asymptotic Freedom}
+      \cite{weinbergQFTVol2_1996,schwartzQFTSM2014}. \\
+    \textbf{41--42} &
+      Algebraic SSB: why broken symmetries fail unitary implementation in
+      infinite volume while preserving local net automorphisms; coset spaces
+      $G/H$ \cite{haagLocalQuantumPhysics1996,schwarzQFTTopology1993}. &
+      Effective potential $V_{\mathrm{eff}}(\phi)$, Goldstone's theorem, CCWZ
+      coset Lagrangians, and \textbf{Chiral Perturbation Theory} ($\pi\pi$
+      scattering at $\Order(p^2)$)
+      \cite{weinbergQFTVol2_1996,weinbergPhenomenologicalLagrangians1979}. \\
+    \textbf{43} &
+      Superselection sectors, local gauge invariance vs.\ Elitzur's insight,
+      and bundle reduction in the Higgs phase
+      \cite{haagLocalQuantumPhysics1996,suijlekomNCGParticlePhysics2014}. &
+      Abelian and Electroweak $\SU(2)_L\times\Ugrp(1)_Y \to
+      \Ugrp(1)_{\mathrm{em}}$
+      Higgs mechanism, $W^\pm/Z^0$ masses, $R_\xi$ gauges \& Goldstone
+      equivalence \cite{weinbergQFTVol2_1996,schwartzQFTSM2014}. \\
+    \textbf{44--45} &
+      Chern characters, Pontryagin index, instantons, and the Atiyah--Singer
+      index interpretation $\ind(i\fslash{D})$ of chiral anomalies
+      \cite{schwarzQFTTopology1993,bickSteffenTopologyGeometry2005}. &
+      Adler--Bell--Jackiw triangle \& Fujikawa path-integral Jacobian;
+      $\pi^0\to\gamma\gamma$; 't~Hooft anomaly matching; gauge anomaly
+      cancellation in the Standard Model
+      \cite{weinbergQFTVol2_1996,bilalAnomalies2008}. \\
+    \textbf{46--47} &
+      QFT on globally hyperbolic spacetimes $(M,g)$: non-uniqueness of vacuum,
+      \textbf{Bogoliubov transformations}, Rindler wedge, \textbf{Unruh effect}
+      \& Bisognano--Wichmann KMS states, Hadamard condition \& locally covariant
+      pAQFT \cite{birrellDaviesCurvedSpace1984,waldQFTCurvedSpacetime1994,%
+      rejznerPAQFT2016}. &
+      General Relativity as a low-energy EFT: Einstein--Hilbert +
+      curvature-$R^2$
+      expansion ($E \ll M_{\mathrm{Pl}}$), semiclassical $\vev{T_{\mu\nu}}$
+      renormalization, and Hawking/Unruh physical scales
+      \cite{burgessIntroEFT2020,carrollSpacetimeGeometry2019}. \\
+    \textbf{48} &
+      \multicolumn{2}{p{0.85\textwidth}@{}}{\textbf{Grand Program Capstone \&
+      Symposium:} \emph{Each fellow delivers a 30-minute graduate seminar talk
+      and a 6--10 page typeset paper uniting Lens~A and Lens~B on a chosen
+      frontier topic.}} \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Quarter IV synchronized modules (Weeks 37--48).}
+  \label{tab:q4}
+\end{table}
