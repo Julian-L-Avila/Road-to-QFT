@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Road to Quantum Field Theory | Dual-Lens Graduate Study Seminar</title>
+  <meta name="description" content="Collaborative 48-week Quantum Field Theory study route and LaTeX monograph repository for Physics B.Sc. graduates advancing toward M.Sc. and Ph.D. research — uniting the Algebraic &amp; Geometric path with Symmetry &amp; Effective Field Theory." />
+  <meta name="author" content="Road to QFT Study Cohort — Julian L. Avila-Martinez" />
+  <meta name="keywords" content="Quantum Field Theory, Road to QFT, Algebraic Quantum Field Theory, AQFT, pAQFT, Effective Field Theory, EFT, Clifford Algebras, Cl(1,3), Spin(1,3), Wigner Classification, Wightman Axioms, Haag-Kastler, Wilsonian Renormalization, Epstein-Glaser, BRST Cohomology, Chiral Perturbation Theory, Unruh Effect, Physics Graduate Study Plan, Julian L. Avila-Martinez" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow" />
+  <meta name="theme-color" content="#1B365D" />
+  <link rel="canonical" href="https://julian-l-avila.github.io/Road-to-QFT/" />
+
+  <!-- Icons -->
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The Road to Quantum Field Theory" />
+  <meta property="og:title" content="The Road to Quantum Field Theory | Dual-Lens Graduate Study Route" />
+  <meta property="og:description" content="48-week synchronized seminar uniting Algebraic &amp; Geometric QFT (Cl(1,3), Wigner UIRs, Haag–Kastler nets, pAQFT) with Symmetry &amp; Effective Field Theory (path integrals, Wilsonian RG, BRST, ChPT, anomalies)." />
+  <meta property="og:url" content="https://julian-l-avila.github.io/Road-to-QFT/" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:image" content="https://julian-l-avila.github.io/Road-to-QFT/assets/img/og-card.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The Road to Quantum Field Theory — Synchronized Dual-Lens Graduate Study Route" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Road to Quantum Field Theory | Dual-Lens Graduate Study Route" />
+  <meta name="twitter:description" content="Collaborative 48-week QFT seminar uniting Algebraic &amp; Geometric foundations with Symmetry &amp; Effective Field Theory — PDF guide, syllabus, LaTeX templates, and bibliography." />
+  <meta name="twitter:image" content="https://julian-l-avila.github.io/Road-to-QFT/assets/img/og-card.png" />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://julian-l-avila.github.io/Road-to-QFT/#website",
+        "url": "https://julian-l-avila.github.io/Road-to-QFT/",
+        "name": "The Road to Quantum Field Theory — Dual-Lens Graduate Study Seminar",
+        "description": "48-week collaborative QFT study route uniting Algebraic & Geometric QFT with Symmetry & Effective Field Theory.",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "Course",
+        "@id": "https://julian-l-avila.github.io/Road-to-QFT/#course",
+        "name": "The Road to Quantum Field Theory: A Synchronized Dual-Lens Route",
+        "description": "Four-quarter (48-week) graduate preparation seminar covering spacetime & spin geometry Cl(1,3), Wigner Poincaré representations, Wightman & Haag–Kastler operator algebras, functional integrals, Wilsonian RG, Epstein–Glaser pAQFT, Yang–Mills BRST cohomology, chiral perturbation theory, quantum anomalies, and QFT on curved spacetimes.",
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "creator": {
+          "@type": "Person",
+          "name": "Julian L. Avila-Martinez",
+          "url": "https://julian-l-avila.github.io/JulianLAvila/",
+          "sameAs": [
+            "https://orcid.org/0009-0002-8630-1922",
+            "https://github.com/Julian-L-Avila"
+          ]
+        },
+        "workExample": {
+          "@type": "DigitalDocument",
+          "name": "The Road to Quantum Field Theory: Dual-Lens Graduate Study Guide",
+          "encodingFormat": "application/pdf",
+          "url": "https://julian-l-avila.github.io/Road-to-QFT/docs/road-to-qft-guide.pdf"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <!-- MathJax 3 configured with shared common/qft-macros.sty commands -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        macros: {
+          dd: '\\mathrm{d}',
+          R: '\\mathbb{R}',
+          C: '\\mathbb{C}',
+          Z: '\\mathbb{Z}',
+          Mink: '\\mathbb{R}^{1,3}',
+          Cl: '\\mathrm{Cl}',
+          Pin: '\\mathrm{Pin}',
+          Spin: '\\mathrm{Spin}',
+          SO: '\\mathrm{SO}',
+          SU: '\\mathrm{SU}',
+          SL: '\\mathrm{SL}',
+          Ugrp: '\\mathrm{U}',
+          ISO: '\\mathrm{ISO}',
+          UPoincare: '\\widetilde{\\mathcal{P}}',
+          Hilb: '\\mathcal{H}',
+          Fock: '\\mathcal{F}',
+          Alg: '\\mathcal{A}',
+          Schwartz: '\\mathscr{S}',
+          TempDist: '\\mathscr{S}\'',
+          Wightman: '\\mathcal{W}',
+          WF: '\\mathrm{WF}',
+          Lag: '\\mathcal{L}',
+          Act: 'S',
+          Geff: '\\Gamma',
+          PartZ: '\\mathcal{Z}',
+          ConnW: '\\mathcal{W}',
+          MSbar: '\\overline{\\mathrm{MS}}',
+          BRST: '\\mathrm{BRST}'
+        }
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">
+    Skip to main content
+  </a>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="assets/img/emblem.svg" alt="Road to QFT Dual-Lens Emblem" class="brand-logo" width="34" height="34" />
+        <div>
+          <span>The Road to QFT</span>
+          <span class="brand-sub">Dual-Lens Graduate Cohort</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="#lenses">
+          Dual Lenses
+        </a>
+        <a href="#materials">
+          Materials
+        </a>
+        <a href="#roadmap">
+          48-Week Roadmap
+        </a>
+        <a href="#methodology">
+          Methodology
+        </a>
+        <a href="#outcomes">
+          Outcomes
+        </a>
+        <a href="#templates">
+          LaTeX Kit
+        </a>
+        <a href="#bibliography">
+          Library
+        </a>
+        <a href="https://github.com/Julian-L-Avila/Road-to-QFT" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button id="theme-toggle" class="ctrl-btn" type="button" title="Switch Light / Dark Theme" aria-label="Toggle color theme">
+          <span id="theme-icon" aria-hidden="true">☾</span>
+        </button>
+        <button id="menu-toggle" class="ctrl-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
+      <a href="#lenses">Dual-Lens Architecture</a>
+      <a href="#materials">Materials &amp; PDF Guide</a>
+      <a href="#roadmap">48-Week Roadmap</a>
+      <a href="#methodology">Seminar Methodology</a>
+      <a href="#outcomes">Week 48 Competencies</a>
+      <a href="#templates">LaTeX Kit &amp; Macros</a>
+      <a href="#bibliography">Audited Library</a>
+      <a href="https://github.com/Julian-L-Avila/Road-to-QFT" target="_blank" rel="noopener">GitHub Repository ↗</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Masthead -->
+    <section class="hero">
+      <div class="container">
+        <div class="masthead-strip">
+          <div>
+            <div class="series-kicker">
+              <strong>Road to QFT</strong> ·
+              Graduate Preparation Working Seminar ·
+              48-Week Program
+            </div>
+            <div class="series-meta">
+              Physics B.Sc. Graduates Advancing Toward M.Sc. &amp; Ph.D. Research
+            </div>
+          </div>
+          <div class="series-meta" style="font-family: var(--font-mono); font-size: 0.78rem;">
+            \(O \mapsto \Alg(O) \;\longleftrightarrow\; \Geff[\phi_{\mathrm{cl}}]\)
+          </div>
+        </div>
+
+        <div class="editorial-rule" aria-hidden="true"></div>
+
+        <div class="hero-grid">
+          <div>
+            <h1 class="hero-title">
+              The Road to <span class="title-accent">Quantum Field Theory</span>
+            </h1>
+
+            <p class="hero-subtitle-line">
+              A synchronized dual-lens route uniting Algebraic &amp; Geometric structure with Symmetry &amp; Effective Field Theory
+            </p>
+
+            <div class="seminar-abstract">
+              <p>
+                <span class="abstract-label">Prospectus.</span>
+                First encounters with Quantum Field Theory often force a false choice between recipe-driven diagrammatics that obscure mathematical architecture and pure operator axiomatics divorced from physical calculation. Our cohort resolves this tension by pairing <strong>Lens A (Algebraic &amp; Geometric)</strong>—Clifford bundles \(\Cl(1,3)\), \(\Spin^+(1,3) \cong \SL(2,\C)\), Wigner's Poincaré representations, smeared operator-valued distributions, Haag–Kastler local nets \(\Alg(O)\), and causal pAQFT—synchronously with <strong>Lens B (Symmetry &amp; EFT)</strong>—functional integrals, 1PI effective actions \(\Geff[\phi]\), Wilsonian RG flows, Yang–Mills BRST cohomology, chiral perturbation theory, and quantum anomalies.
+              </p>
+            </div>
+
+            <div class="hero-cta">
+              <a href="docs/road-to-qft-guide.pdf" class="btn btn-primary" target="_blank" rel="noopener">
+                Fellows' Study Guide (PDF)
+              </a>
+              <a href="#roadmap" class="btn btn-teal">
+                48-Week Roadmap
+              </a>
+              <a href="#week01-spotlight" class="btn btn-outline-amber">
+                Week 01 Kickoff ↓
+              </a>
+              <a href="https://github.com/Julian-L-Avila/Road-to-QFT" class="btn btn-secondary" target="_blank" rel="noopener">
+                GitHub Repo ↗
+              </a>
+            </div>
+
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <strong>48</strong>
+                Weeks (4 Quarters × 12)
+              </div>
+              <div class="hero-stat">
+                <strong>5.5 h/wk</strong>
+                Target (4.0 h Floor)
+              </div>
+              <div class="hero-stat">
+                <strong>105 min</strong>
+                Weekly Dual-Lens Seminar
+              </div>
+              <div class="hero-stat">
+                <strong>100%</strong>
+                Quarter I Ready in <code>~/Bücher</code>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Colophon Card -->
+          <aside class="colophon-card" aria-label="Program Colophon">
+            <div class="colophon-head">
+              <div class="logo-emblem-frame">
+                <img src="assets/img/emblem.svg" alt="Road to QFT Causal Diamond and 1-Loop Vertex Emblem" width="78" height="78" />
+              </div>
+              <div>
+                <div class="colophon-title">Road to QFT Cohort</div>
+                <div class="colophon-inst">
+                  M.Sc. &amp; Ph.D. Theoretical Physics Preparation
+                </div>
+              </div>
+            </div>
+
+            <dl class="colophon-dl">
+              <dt>Coordinator</dt>
+              <dd>
+                <strong><a href="https://julian-l-avila.github.io/JulianLAvila/" target="_blank" rel="noopener">Julian L. Avila-Martinez</a></strong> &amp; Physics Fellows
+              </dd>
+
+              <dt>Lens A</dt>
+              <dd>
+                Algebraic &amp; Geometric: \(\Cl(1,3)\), Wigner UIRs, Wightman, Haag–Kastler, pAQFT
+              </dd>
+
+              <dt>Lens B</dt>
+              <dd>
+                Symmetry &amp; EFT: \(\PartZ[J]\), \(\Geff[\phi]\), Wilsonian RG, Yang–Mills BRST, ChPT, Anomalies
+              </dd>
+
+              <dt>Roles</dt>
+              <dd>
+                Cyclic weekly rotation: <em>Structural Lead</em>, <em>EFT/Calc Lead</em>, <em>Bridge Scribe</em>
+              </dd>
+
+              <dt>Prospectus</dt>
+              <dd>
+                <a href="docs/road-to-qft-guide.pdf" target="_blank" rel="noopener"><code>road-to-qft-guide.pdf</code> (15 pp.)</a> ·
+                <a href="templates/weekly-session.pdf" target="_blank" rel="noopener">Session PDF</a>
+              </dd>
+            </dl>
+
+            <div class="colophon-foot">
+              <span class="tag-chip lens-a">\(\Cl(1,3)\)</span>
+              <span class="tag-chip lens-a">\(\Spin^+(1,3)\)</span>
+              <span class="tag-chip lens-a">\(\Alg(O)\)</span>
+              <span class="tag-chip lens-b">\(\Geff[\phi_{\mathrm{cl}}]\)</span>
+              <span class="tag-chip lens-b">\(\MSbar\) · EFT</span>
+              <span class="tag-chip bridge">\(Q_{\BRST}^2 = 0\)</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 01: Dual-Lens Architecture & Four Bridges -->
+    <section id="lenses" class="content-section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">Section 01</span>
+          <h2 class="section-title">
+            The Dual-Lens Paradigm &amp; Four Structural–Effective Bridges
+          </h2>
+          <p class="section-desc">
+            Toggle between the integrated dual view and each specialized track to inspect how bottom-up mathematical structure and top-down effective field theory reinforce each other across every quarter.
+          </p>
+        </div>
+
+        <div class="toolbar" role="region" aria-label="Dual-lens view switcher">
+          <button class="lens-btn active" data-lens-target="all" type="button">
+            Integrated Dual View (A × B)
+          </button>
+          <button class="lens-btn" data-lens-target="lens-a" type="button">
+            Lens A: Algebraic &amp; Geometric
+          </button>
+          <button class="lens-btn" data-lens-target="lens-b" type="button">
+            Lens B: Symmetry &amp; EFT
+          </button>
+        </div>
+
+        <div class="lens-grid">
+          <div class="lens-card lens-panel" data-lens-panel="lens-a">
+            <h3>
+              Lens A · Algebraic &amp; Geometric Path (Bottom-Up)
+            </h3>
+            <p>
+              Treats QFT as the theory of local operator algebras, unitary Poincaré representations, and spin geometry on spacetime—banishing hand-waving over domains and infinities.
+            </p>
+            <ul>
+              <li><strong>Spacetime &amp; Spin Geometry:</strong> Coordinate-free Minkowski cones, exterior forms, \(\Cl(1,3)\) vs. \(\Cl(3,1)\), \(\Spin^+(1,3) \cong \SL(2,\C)\), Weyl/Majorana/Dirac spinor bundles.</li>
+              <li><strong>Poincaré UIRs:</strong> Bargmann's central-extension theorem and Wigner's little groups \(\SU(2)\) (massive spin \(s\)) and \(\ISO(2)\) (massless helicity \(h\)).</li>
+              <li><strong>Algebras &amp; Axioms:</strong> Smeared distributions \(\hat{\phi}(f)\), Weyl/CAR \(C^*\)-algebras, GNS theorem, Wightman analyticity, CPT, Spin–Statistics, Haag's theorem, Haag–Kastler nets \(O \mapsto \Alg(O)\).</li>
+              <li><strong>Curved Space &amp; pAQFT:</strong> Wavefront sets \(\WF(\Delta_F)\), Epstein–Glaser causal renormalization without cutoffs, Bogoliubov transformations, and Unruh modular KMS states.</li>
+            </ul>
+          </div>
+
+          <div class="lens-card amber-accent lens-panel" data-lens-panel="lens-b">
+            <h3>
+              Lens B · Symmetry &amp; Effective Field Theory Path (Modern)
+            </h3>
+            <p>
+              Reframes QFT as the most general low-energy effective description dictated by locality, unitarity, cluster decomposition, and symmetry ordered by energy scale \(E/\Lambda\).
+            </p>
+            <ul>
+              <li><strong>Functional Methods:</strong> Bosonic &amp; Grassmann path integrals, generating functionals \(\PartZ[J], \ConnW[J]\), 1PI quantum effective action \(\Geff[\phi_{\mathrm{cl}}]\), background field method, Ward identities.</li>
+              <li><strong>Wilsonian RG &amp; EFT:</strong> Momentum-shell integration, RG fixed points, relevant/marginal/irrelevant operators, \(\MSbar\), Applequist–Carazzone decoupling, tree/1-loop heavy-field matching.</li>
+              <li><strong>Non-Abelian Gauge &amp; SSB:</strong> Yang–Mills quantization, Faddeev–Popov ghosts, BRST cohomology, 1-loop asymptotic freedom, Goldstone's theorem, electroweak Higgs mechanism.</li>
+              <li><strong>Anomalies &amp; Coset Lagrangians:</strong> CCWZ Chiral Perturbation Theory, Adler–Bell–Jackiw &amp; Fujikawa chiral anomaly (\(\pi^0\to\gamma\gamma\)), SM anomaly cancellation, gravity as a low-energy EFT.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="bridges-grid">
+          <article class="bridge-card">
+            <span class="bridge-kicker">Bridge I · Quarter I (Wks 01–12)</span>
+            <h4>Spinor Geometry \(\leftrightarrow\) Gauge EFT</h4>
+            <p>Wigner's \(\ISO(2)\) little group proves from pure representation theory why massless helicity \(h=\pm 1\) particles cannot couple locally as \(A_\mu J^\mu\) without gauge redundancy and conserved currents.</p>
+          </article>
+
+          <article class="bridge-card">
+            <span class="bridge-kicker">Bridge II · Quarter II (Wks 13–24)</span>
+            <h4>Wightman Analyticity \(\leftrightarrow\) Wick Rotation</h4>
+            <p>The forward-lightcone spectral axiom \(P^\mu \in \overline{V}_+\) extends Wightman functions analytically to Euclidean tube points—justifying path-integral Wick rotation and proving Källén–Lehmann positivity \(0 \le Z &lt; 1\).</p>
+          </article>
+
+          <article class="bridge-card">
+            <span class="bridge-kicker">Bridge III · Quarter III (Wks 25–36)</span>
+            <h4>Diagonal Extension \(\leftrightarrow\) Wilsonian RG</h4>
+            <p>UV loop divergences arise because \(\WF(\Delta_F)\) violates Hörmander's product criterion on the diagonal \(x_i = x_j\); Steinmann scaling-degree extensions match 1-to-1 local EFT counterterms.</p>
+          </article>
+
+          <article class="bridge-card">
+            <span class="bridge-kicker">Bridge IV · Quarter IV (Wks 37–48)</span>
+            <h4>Bundles &amp; KMS Nets \(\leftrightarrow\) BRST &amp; Anomalies</h4>
+            <p>Principal-bundle connections and Dirac index \(\operatorname{ind}(i\not\!D)\) meet nilpotent BRST cohomology, Fujikawa measure Jacobians, SM anomaly cancellation, and Bisognano–Wichmann Unruh KMS states.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Materials Navigator & Week 01 Kickoff -->
+    <section id="materials" class="content-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">Section 02</span>
+          <h2 class="section-title">
+            Cohort Guides, Templates &amp; Repository Archive
+          </h2>
+          <p class="section-desc">
+            Direct browser access to our compiled PDF prospectus, full 48-week syllabus, seminar methodology, LaTeX templates, shared macro style package, and BibLaTeX database.
+          </p>
+        </div>
+
+        <div class="toolbar" role="region" aria-label="Materials filter and search">
+          <button class="filter-btn active" data-mat-filter="all" type="button">
+            All (9)
+          </button>
+          <button class="filter-btn" data-mat-filter="guide" type="button">
+            Prospectus &amp; Guides
+          </button>
+          <button class="filter-btn" data-mat-filter="quarter" type="button">
+            Quarters &amp; Kickoff
+          </button>
+          <button class="filter-btn" data-mat-filter="template" type="button">
+            LaTeX Templates
+          </button>
+          <button class="filter-btn" data-mat-filter="bibliography" type="button">
+            Bibliography
+          </button>
+
+          <div class="search-wrap">
+            <label for="material-search" class="sr-only">Search materials</label>
+            <input id="material-search" class="search-input" type="search" placeholder="Search guides, templates, trackers..." />
+          </div>
+        </div>
+
+        <div class="materials-grid" id="materials-grid">
+          <!-- 1. Fellows PDF Prospectus -->
+          <article class="material-card" data-kind="guide" data-keywords="pdf guide prospectus fellows study plan outcomes 48 weeks dual lens main.tex">
+            <div class="card-meta-row">
+              <span class="kind-badge">Flagship PDF · 15 Pages</span>
+              <span class="card-date">v1.0</span>
+            </div>
+            <h3>The Road to Quantum Field Theory — Fellows' Study Guide</h3>
+            <p>
+              Publication-grade monograph prospectus detailing why our two lenses interlock, how we run our 105-minute weekly seminar, the 4-quarter roadmap, our 8 Week-48 graduate competencies, and the audited <code>~/Bücher</code> reading plan.
+            </p>
+            <div class="card-people">
+              <strong>Path:</strong> <code>docs/road-to-qft-guide.pdf</code>
+            </div>
+            <div class="card-actions">
+              <a class="doc-link pdf" href="docs/road-to-qft-guide.pdf" target="_blank" rel="noopener">Open PDF</a>
+              <a class="doc-link tex" href="guide/main.tex" target="_blank" rel="noopener">main.tex</a>
+            </div>
+          </article>
+
+          <!-- 2. Week 01 Kickoff -->
+          <article class="material-card" data-kind="quarter" data-keywords="week 01 kickoff minkowski causal cones natural units power counting naber scheck weinberg anchor problem">
+            <div class="card-meta-row">
+              <span class="kind-badge bridge">Kickoff · Quarter I</span>
+              <span class="card-date">Week 01</span>
+            </div>
+            <h3>Week 01 Kickoff: Minkowski Cones &amp; Natural-Unit Actions</h3>
+            <p>
+              Ready-to-run Day-1 session briefing using books already in <code>~/Bücher</code> (Naber Ch. 1, Scheck Ch. 4, Weinberg Vol. 1 Ch. 1), role tasks, Bridge Question, and a 2-part Anchor Problem on \(\mathrm{O}(1,3)\) components and \(d\)-dimensional power counting.
+            </p>
+            <div class="card-people">
+              <strong>Path:</strong> <code>quarters/q1-spacetime-spin-symmetries/week-01-kickoff.md</code>
+            </div>
+            <div class="card-actions">
+              <a class="doc-link pdf" href="#week01-spotlight">
+                Spotlight ↓
+              </a>
+              <a class="doc-link" href="https://github.com/Julian-L-Avila/Road-to-QFT/blob/main/quarters/q1-spacetime-spin-symmetries/week-01-kickoff.md" target="_blank" rel="noopener">GitHub .md ↗</a>
+            </div>
+          </article>
+
+          <!-- 3. Complete 48-Week Syllabus -->
+          <article class="material-card" data-kind="guide" data-keywords="syllabus 48 weeks quarters bridge questions deliverables readings wigner haag epstein glaser brst unruh">
+            <div class="card-meta-row">
+              <span class="kind-badge">Master Syllabus</span>
+              <span class="card-date">Weeks 01–48</span>
+            </div>
+            <h3>Complete 48-Week Operational Syllabus (<code>SYLLABUS.md</code>)</h3>
+            <p>
+              Week-by-week specification for all 44 study modules and 4 Quarter Capstones: exact chapter pointers for Lens A and Lens B, weekly Dual-Lens Bridge Questions, and mandatory blank-sheet Anchor Deliverables.
+            </p>
+            <div class="card-people">
+              <strong>Path:</strong> <code>SYLLABUS.md</code>
+            </div>
+            <div class="card-actions">
+              <a class="doc-link pdf" href="#roadmap">
+                Interactive Table ↓
+              </a>
+              <a class="doc-link" href="https://github.com/Julian-L-Avila/Road-to-QFT/blob/main/SYLLABUS.md" target="_blank" rel="noopener">Full SYLLABUS.md ↗</a>
+            </div>
+          </article>
+
+          <!-- 4. Methodology & Sign Translation -->
+          <article class="material-card" data-kind="guide" data-keywords="methodology roles time budget 4 hours 5.5 hours metric signature east coast west coast weinberg conventions git">
+            <div class="card-meta-row">
+              <span class="kind-badge">Operating Manual</span>
+              <span class="card-date">5.5h / 4.0h</span>
+            </div>
+            <h3>Collaborative Methodology &amp; Weinberg Sign Dictionary</h3>
+            <p>
+              Defines standard (<code>5.5 h</code>) vs. busy-week floor (<code>4.0 h</code>) budgets, role matrices for \(N=2,3,4+\) fellows, blank-sheet &amp; \(0+1\mathrm{D}\) toy-model habits, and our mostly-minus \(\leftrightarrow\) Weinberg sign-translation table.
+            </p>
+            <div class="card-people">
+              <strong>Path:</strong> <code>METHODOLOGY.md</code>
+            </div>
+            <div class="card-actions">
+              <a class="doc-link pdf" href="#methodology">
+                Read Summary ↓
+              </a>
+              <a class="doc-link" href="https://github.com/Julian-L-Avila/Road-to-QFT/blob/main/METHODOLOGY.md" target="_blank" rel="noopener">METHODOLOGY.md ↗</a>
+            </div>
+          </article>
+
+          <!-- 5. Weekly Session Note Template -->
+          <article class="material-card" data-kind="template" data-keywords="weekly session template latex lensabox lensbbox bridgebox scribe notes">
+            <div class="card-meta-row">
+              <span class="kind-badge amber">LaTeX Template</span>
+              <span class="card-date">≤ 80 chars/line</span>
+            </div>
+            <h3>Dual-Lens Weekly Seminar Note Template</h3>
+            <p>
+              Ready-to-compile LaTeX template for the Bridge Scribe featuring pre-styled <code>lensabox</code>, <code>lensbbox</code>, and <code>bridgebox</code> callouts, theorem proofs, and open-subtlety handoff logs.
+            </p>
+            <div class="card-people">
+              <strong>Path:</strong> <code>templates/weekly-session.tex</code>
+            </div>
+            <div class="card-actions">
+              <a class="doc-link pdf" href="templates/weekly-session.pdf" target="_blank" rel="noopener">Preview PDF</a>
+              <a class="doc-link tex" href="templates/weekly-session.tex" target="_blank" rel="noopener">.tex</a>
+            </div>
+          </article>
+
+          <!-- 6. Weekly Problem Sheet Template -->
+          <article class="material-card" data-kind="template" data-keywords="problem sheet template latex exercise dimensional audit parity euler heisenberg">
+            <div class="card-meta-row">
+              <span class="kind-badge amber">LaTeX Template</span>
+              <span class="card-date">≤ 80 chars/line</span>
+            </div>
+            <h3>Weekly Anchor Problem &amp; Pre-Audit Template</h3>
+            <p>
+              Structured problem-solution template enforcing a pre-calculation mass-dimension and \(C,P,T\) symmetry audit before evaluating integrals—demonstrated on the Week 02 Euler–Heisenberg exercise.
+            </p>
+            <div class="card-people">
+              <strong>Path:</strong> <code>templates/problem-sheet.tex</code>
+            </div>
+            <div class="card-actions">
+              <a class="doc-link pdf" href="templates/problem-sheet.pdf" target="_blank" rel="noopener">Preview PDF</a>
+              <a class="doc-link tex" href="templates/problem-sheet.tex" target="_blank" rel="noopener">.tex</a>
+            </div>
+          </article>
+
+          <!-- 7. Shared Macro Style Package -->
+          <article class="material-card" data-kind="template" data-keywords="qft-macros.sty style package slashed clifford spin poincare wightman brst msbar">
+            <div class="card-meta-row">
+              <span class="kind-badge amber">LaTeX Style Package</span>
+              <span class="card-date">common/</span>
+            </div>
+            <h3>Shared Mathematical Macros (<code>qft-macros.sty</code>)</h3>
+            <p>
+              Unified notation across all 48 weeks: TeX Gyre Pagella (<code>newpx</code>), Carlisle Feynman <code>slashed</code> operators, Clifford/Lie groups, Schwartz/Wightman distributions, EFT functionals, and tcolorbox environments.
+            </p>
+            <div class="card-people">
+              <strong>Path:</strong> <code>common/qft-macros.sty</code>
+            </div>
+            <div class="card-actions">
+              <a class="doc-link tex" href="common/qft-macros.sty" target="_blank" rel="noopener">qft-macros.sty</a>
+              <a class="doc-link" href="#templates">
+                Macro List ↓
+              </a>
+            </div>
+          </article>
+
+          <!-- 8. Quarter Progress Trackers -->
+          <article class="material-card" data-kind="quarter" data-keywords="quarters q1 q2 q3 q4 progress tracker roster capstones">
+            <div class="card-meta-row">
+              <span class="kind-badge bridge">Quarter Workspaces</span>
+              <span class="card-date">Q1 – Q4</span>
+            </div>
+            <h3>Quarter I–IV Progress Trackers &amp; Role Rosters</h3>
+            <p>
+              Dedicated workspaces for each 12-week quarter holding role assignment tables, book-readiness checks, weekly <code>notes/</code>, worked <code>problems/</code>, and Capstone Symposium papers.
+            </p>
+            <div class="card-people">
+              <strong>Path:</strong> <code>quarters/q1..q4/README.md</code>
+            </div>
+            <div class="card-actions">
+              <a class="doc-link" href="https://github.com/Julian-L-Avila/Road-to-QFT/tree/main/quarters" target="_blank" rel="noopener">Browse Quarters ↗</a>
+            </div>
+          </article>
+
+          <!-- 9. Audited Literature & BibLaTeX -->
+          <article class="material-card" data-kind="bibliography" data-keywords="literature references.bib buecher zotero weinberg duncan haag schwartz rejzner wald">
+            <div class="card-meta-row">
+              <span class="kind-badge neutral">BibLaTeX · Library Audit</span>
+              <span class="card-date">35+ Works</span>
+            </div>
+            <h3>Audited <code>~/Bücher</code> Catalog &amp; Master <code>references.bib</code></h3>
+            <p>
+              Maps 26+ holdings already in <code>~/Bücher</code> to exact syllabus weeks and prioritizes 4 Tier-1 monographs, 5 Tier-2 references, and 4 free <code>arXiv</code> lecture series to complete the library.
+            </p>
+            <div class="card-people">
+              <strong>Path:</strong> <code>LITERATURE.md</code> &amp; <code>bibliography/references.bib</code>
+            </div>
+            <div class="card-actions">
+              <a class="doc-link tex" href="bibliography/references.bib" download>Download .bib</a>
+              <a class="doc-link" href="https://github.com/Julian-L-Avila/Road-to-QFT/blob/main/LITERATURE.md" target="_blank" rel="noopener">LITERATURE.md ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <p id="materials-empty" class="empty-state">
+          No repository materials match your current filter or search query.
+        </p>
+
+        <!-- Week 01 Kickoff Spotlight -->
+        <div id="week01-spotlight" class="session-spotlight">
+          <div class="spotlight-header">
+            <div>
+              <span class="section-number" style="margin-bottom: 0.1rem;">Week 01 Kickoff · Immediate Launch Plan (100% in ~/Bücher)</span>
+              <h3>Coordinate-Free Minkowski Geometry, Causal Cones &amp; Natural-Unit Actions</h3>
+            </div>
+            <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
+              <a class="doc-link pdf" href="docs/road-to-qft-guide.pdf" target="_blank" rel="noopener">Study Guide (PDF)</a>
+              <a class="doc-link" href="https://github.com/Julian-L-Avila/Road-to-QFT/blob/main/quarters/q1-spacetime-spin-symmetries/week-01-kickoff.md" target="_blank" rel="noopener">Week 01 Briefing ↗</a>
+            </div>
+          </div>
+
+          <div class="theses-grid">
+            <div class="thesis-item">
+              <span class="thesis-label">Lens A Reading.</span>
+              <strong>Naber (2012)</strong>, <em>The Geometry of Minkowski Spacetime</em>, Ch. 1 (§1.1–1.4): affine \((\Mink,\eta)\), causal cones \(V_+ \sqcup V_-\), reversed Cauchy–Schwarz, and why \(\mathrm{O}(1,3)\) has 4 disconnected components.
+            </div>
+            <div class="thesis-item">
+              <span class="thesis-label amber">Lens B Reading.</span>
+              <strong>Scheck (2012)</strong>, Ch. 4 (§4.1–4.2) + <strong>Weinberg Vol. 1</strong>, Ch. 1: natural units \(\hbar=c=1\), engineering dimensions \([\phi]=\tfrac{d-2}{2}\), \([\psi]=\tfrac{d-1}{2}\), and local effective action power counting.
+            </div>
+            <div class="thesis-item">
+              <span class="thesis-label bridge">Bridge Question.</span>
+              Which properties of relativistic field dynamics depend solely on the causal partial order \(x \prec y\) (conformal lightcone class \([\eta]\)), and where does a mass \(m\) or UV cutoff \(\Lambda\) break scale invariance?
+            </div>
+            <div class="thesis-item">
+              <span class="thesis-label">Anchor Problem.</span>
+              Prove \(|\Lambda^0{}_0| \ge 1\) and the 4 components of \(\mathrm{O}(1,3)\) from \(\Lambda^T\eta\Lambda=\eta\); classify \([g_{n,0}]\) for \(\phi^n\) in \(d\) dimensions and estimate \(\phi^6/\Lambda^2\) corrections at \(E=100\,\mathrm{GeV}\) for \(\Lambda=10\,\mathrm{TeV}\).
+            </div>
+          </div>
+
+          <div class="protocol-summary">
+            <strong>Before Session 01:</strong>
+            Clone <code>Road-to-QFT</code>, run <code>umask 022 &amp;&amp; make</code>, fix your recurring 105-minute weekly calendar slot, and assign Week 01's <em>Structural Lead</em>, <em>Effective Lead</em>, and <em>Bridge Scribe</em>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Interactive 48-Week Synchronized Roadmap -->
+    <section id="roadmap" class="content-section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">Section 03</span>
+          <h2 class="section-title">
+            48-Week Synchronized Dual-Lens Curriculum
+          </h2>
+          <p class="section-desc">
+            Navigate Quarter by Quarter or type any topic in the search box to filter across all 48 weeks simultaneously. Differential forms, Clifford/Lie groups, distributions, operator algebras, and fibre bundles are built <em>just-in-time</em> from the Physics B.Sc. baseline.
+          </p>
+        </div>
+
+        <div class="toolbar" role="tablist" aria-label="Quarter syllabus tabs">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab-target="q1" type="button">
+            Q1 · Spin &amp; Symmetries (01–12)
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab-target="q2" type="button">
+            Q2 · Algebras &amp; Functionals (13–24)
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab-target="q3" type="button">
+            Q3 · RG, EFT &amp; pAQFT (25–36)
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab-target="q4" type="button">
+            Q4 · Gauge, Anomalies &amp; Curved QFT (37–48)
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab-target="capstones" type="button">
+            4 Quarter Capstones
+          </button>
+
+          <div class="search-wrap">
+            <label for="roadmap-search" class="sr-only">Search 48-week syllabus</label>
+            <input id="roadmap-search" class="search-input" type="search" placeholder="Search all 48 weeks..." />
+          </div>
+        </div>
+
+        <!-- Quarter I Panel -->
+        <div class="syllabus-panel active" data-tab-panel="q1">
+          <div class="table-wrap">
+            <table class="booktabs-table">
+              <thead>
+                <tr>
+                  <th style="width: 64px;">Wk</th>
+                  <th style="width: 20%;">Module</th>
+                  <th class="col-a" style="width: 26%;">Lens A (Algebraic &amp; Geometric)</th>
+                  <th class="col-b" style="width: 26%;">Lens B (Symmetry &amp; EFT)</th>
+                  <th class="col-bridge" style="width: 22%;">Bridge &amp; Anchor Deliverable</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="part-row"><td colspan="5">Quarter I (Weeks 01–12): Spacetime, Spin Geometry, Poincaré UIRs &amp; Classical Effective Actions — 100% Ready in ~/Bücher</td></tr>
+                <tr>
+                  <td class="topic-num">01</td>
+                  <td><div class="topic-subject">Minkowski Cones &amp; Natural Units</div><span class="status-pill ready">Kickoff Ready</span></td>
+                  <td>Coordinate-free \((\Mink,\eta)\), causal cones, 4 components of \(\mathrm{O}(1,3)\) (Naber Ch. 1).</td>
+                  <td>Natural units \(\hbar=c=1\), engineering scaling dimensions, local actions (Scheck Ch. 4; Weinberg I Ch. 1).</td>
+                  <td>Conformal causal order vs. mass scales; \(\mathrm{O}(1,3)\) topology &amp; \(d\)-dim \(\phi^n\) power counting.</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">02</td>
+                  <td><div class="topic-subject">Exterior Forms &amp; Maxwell EFT</div></td>
+                  <td>\(\Lambda^\bullet(\Mink)\), exterior \(\dd^2=0\), Poincaré lemma, Hodge \(\star\) (Scheck Ch. 4; Baylis).</td>
+                  <td>Symmetry-built EM action: \(F\wedge\star F\), \(\theta\)-term \(F\wedge F\), Euler–Heisenberg \(1/m_e^4\) operators.</td>
+                  <td>Metric-free Bianchi \(\dd F=0\) vs. constitutive \(\dd\star F=\star J\); \(C,P,T\) audit of \(F\wedge\star F, F\wedge F\).</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">03</td>
+                  <td><div class="topic-subject">Clifford Algebras \(\Cl(1,3)\) vs. \(\Cl(3,1)\)</div></td>
+                  <td>Universal Clifford property, \(\Z_2\)-grading, involutions, \(\Cl(1,3)\cong\mathrm{Mat}_2(\mathbb{H})\) vs. \(\Cl(3,1)\cong\mathrm{Mat}_4(\R)\) (Vaz–Rocha Ch. 1–3; Lounesto).</td>
+                  <td>Basis-independence of physical observables vs. signature dependence of Majorana reality conditions; STA \(\bm{\partial}F=J\).</td>
+                  <td>Construct real/complex matrix isomorphisms and unify Maxwell into \(\bm{\partial}F=J\).</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">04</td>
+                  <td><div class="topic-subject">\(\Spin^+(1,3)\cong\SL(2,\C)\) &amp; RQM Breakdown</div></td>
+                  <td>Twisted adjoint action, Cartan–Dieudonné reflections, \(\Pin(1,3)\) and \(\Spin^+(1,3)\to\SO^+(1,3)\) double cover (Vaz–Rocha Ch. 3; Naber Ch. 2).</td>
+                  <td>Failure of single-particle RQM: spacelike leakage of \(e^{-it\sqrt{\bm{p}^2+m^2}}\) and Klein paradox pair creation (Weinberg I Ch. 1; Thaller Ch. 1).</td>
+                  <td>Prove \(\Spin^+(1,3)\cong\SL(2,\C)\) and stationary-phase leakage outside the lightcone for \(|\bm{x}|&gt;t\).</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">05</td>
+                  <td><div class="topic-subject">Algebraic vs. Classical Spinors</div></td>
+                  <td>Minimal left ideals via primitive idempotents, \((1/2,0)\oplus(0,1/2)\) Weyl, Majorana &amp; Dirac spinors, bilinear covariants (Vaz–Rocha Ch. 4–5; Lounesto Ch. 10–12).</td>
+                  <td>2-component Weyl vs. 4-component Dirac/Majorana mass &amp; kinetic Lagrangians; lepton-number violation preview (Ryder Ch. 2; Woit Ch. 41).</td>
+                  <td>Derive all 16 bilinear covariants \(\bar{\psi}\Gamma_A\psi\) and prove fundamental Fierz rearrangement identities.</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">06</td>
+                  <td><div class="topic-subject">Spinor Bundles &amp; \(d\le 6\) Fermion EFTs</div></td>
+                  <td>Spin structures on \(\Mink\), Kähler–Atiyah vs. Dirac operator on Clifford/spinor bundles (Rodrigues–Oliveira Ch. 3–4; Thaller Ch. 2).</td>
+                  <td>Complete \(d\le 6\) scalar-fermion operator classification (Yukawa, dipole \(\bar{\psi}\sigma^{\mu\nu}\psi F_{\mu\nu}/\Lambda\), 4-fermion \((\bar{\psi}\Gamma\psi)^2/\Lambda^2\)).</td>
+                  <td>Eliminate Fierz-redundant dimension-6 four-fermion terms to build a minimal EFT basis.</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">07</td>
+                  <td><div class="topic-subject">Lie Algebras &amp; Bargmann's Theorem</div></td>
+                  <td>Matrix Lie groups, exponential map, Wigner's ray theorem, Bargmann's central-extension theorem (Woit Ch. 2, 5–7, 14–16; Hall Ch. 16).</td>
+                  <td>Galilean mass central charge superselection vs. vanishing central cohomology of \(\mathfrak{iso}(1,3)\) allowing particle creation (Weinberg I Ch. 2.2–2.4, App. B).</td>
+                  <td>Verify Poincaré commutators and prove triviality of central charges in \(\mathfrak{iso}(1,3)\).</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">08</td>
+                  <td><div class="topic-subject">Noether I &amp; Belinfante Stress Tensor</div></td>
+                  <td>Jet/variational symmetries and spin-connection origin of the symmetric Belinfante–Rosenfeld \(T^{\mu\nu}\) (Scheck Ch. 5; Giachetta et al.).</td>
+                  <td>Global \(\Ugrp(1)\) and \(\SU(N)\) internal currents and charge algebras \([Q^a,Q^b]=if^{abc}Q^c\) (Ryder Ch. 3; Georgi Ch. 1–3).</td>
+                  <td>Compute \(T_{\mathrm{can}}^{\mu\nu}\) and gauge-invariant \(T_{\mathrm{Bel}}^{\mu\nu}\) for Dirac and Maxwell fields.</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">09</td>
+                  <td><div class="topic-subject">Wigner UIRs I: Massive \(\SU(2)\) Spin</div></td>
+                  <td>Momentum orbits \(m&gt;0\), stabilizer \(\SU(2)\), Wigner rotations \(W(\Lambda,p)\), Pauli–Lubanski Casimir \(-m^2 s(s+1)\) (Weinberg I Ch. 2.5; Woit Ch. 43).</td>
+                  <td>Spin-\(1/2\) and Proca massive spin-\(1\) polarization sums (\(-\eta_{\mu\nu}+p_\mu p_\nu/m^2\), 3 physical polarizations).</td>
+                  <td>Derive Thomas–Wigner boost rotation and massive Proca polarization completeness.</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">10</td>
+                  <td><div class="topic-subject">Wigner UIRs II: Massless \(\ISO(2)\) &amp; Gauge</div></td>
+                  <td>Null orbit \(k=(\omega,0,0,\omega)\), little group \(\widetilde{\ISO}(2)\), discrete helicity \(h\in\tfrac{1}{2}\Z\) (Weinberg I Ch. 2.5; Woit Ch. 43).</td>
+                  <td>Why \(\epsilon^\mu(p,\pm 1)\mapsto \Lambda^\mu{}_\nu\epsilon^\nu + c\,p^\mu\) forces \(p_\mu J^\mu=0\) and local gauge redundancy \(A_\mu\sim A_\mu+\partial_\mu\alpha\) (Weinberg I Ch. 5.9).</td>
+                  <td>Prove from \(\mathfrak{iso}(2)\subset\mathfrak{sl}(2,\C)\) that no massless \(h=\pm 1\) four-vector transforms without a longitudinal \(p^\mu\) shift.</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">11</td>
+                  <td><div class="topic-subject">Discrete \(C,P,T\) &amp; Noether II</div></td>
+                  <td>\(\Pin(1,3)\) outer automorphisms and proof that Time Reversal \(T\) must be antiunitary so \(E\ge 0\) (Weinberg I Ch. 2.6; Vaz–Rocha Ch. 5).</td>
+                  <td>\(C,P,CP,T\) selection rules in chiral Lagrangians and Noether's Second Theorem for off-shell gauge identities (Scheck Ch. 5–6).</td>
+                  <td>Prove antiunitarity of \(T\) from \([P^0,\bm{K}]\) and build full \(C,P,T\) table of Dirac bilinears.</td>
+                </tr>
+                <tr class="capstone-row">
+                  <td class="topic-num">12</td>
+                  <td><div class="topic-subject">Quarter I Capstone</div><span class="status-pill capstone">Consolidation</span></td>
+                  <td colspan="3"><strong>Joint Paper &amp; Colloquium:</strong> Derive Weyl/Majorana/Dirac spinors from \(\Cl(1,3)\), classify \(m&gt;0\) &amp; \(m=0\) Wigner states, and construct the complete \(C,P,T\)-audited \(d\le 6\) effective Lagrangian for a scalar, a Dirac fermion, and a \(\Ugrp(1)\) gauge field.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Quarter II Panel -->
+        <div class="syllabus-panel" data-tab-panel="q2">
+          <div class="table-wrap">
+            <table class="booktabs-table">
+              <thead>
+                <tr>
+                  <th style="width: 64px;">Wk</th>
+                  <th style="width: 20%;">Module</th>
+                  <th class="col-a" style="width: 26%;">Lens A (Algebraic &amp; Geometric)</th>
+                  <th class="col-b" style="width: 26%;">Lens B (Symmetry &amp; EFT)</th>
+                  <th class="col-bridge" style="width: 22%;">Bridge &amp; Anchor Deliverable</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="part-row"><td colspan="5">Quarter II (Weeks 13–24): Operator-Valued Distributions, Local Algebras &amp; Functional Integrals</td></tr>
+                <tr>
+                  <td class="topic-num">13</td>
+                  <td><div class="topic-subject">Tempered Distributions \(\TempDist\) &amp; Fock Space</div></td>
+                  <td>Schwartz space \(\Schwartz(\Mink)\), why \(\hat{\phi}(x)\) cannot be a pointwise operator, Fock spaces \(\Fock_\pm(\Hilb_1)\) (Schwarz 2024 Ch. 1; Hassani; Duncan Ch. 6, 9).</td>
+                  <td>\(0+1\mathrm{D}\) QM path integrals and time-ordered correlators from \(\PartZ[J]\) (Weinberg I Ch. 9; Altland–Simons Ch. 3).</td>
+                  <td>Prove translation invariance forbids finite-norm pointwise \(\hat{\phi}(x)\lvert 0\rangle\); evaluate harmonic-oscillator \(\PartZ_0[J]\).</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">14</td>
+                  <td><div class="topic-subject">Smeared Scalar Fields &amp; \(\PartZ_0[J]\)</div></td>
+                  <td>Smeared Klein–Gordon field \(\hat{\phi}(f)\), causal Pauli–Jordan commutator \(i\Delta(x-y)\) vs. Wightman \(\Delta_+(x-y)\) (Duncan Ch. 6, 9; Schwarz 2024 Ch. 3).</td>
+                  <td>Scalar functional integral \(\PartZ_0[J]=\exp(-\tfrac{i}{2}\int J\Delta_F J)\), vacuum \(i\varepsilon\) boundary condition, Wick's theorem (Weinberg I Ch. 9; Ryder Ch. 5–6).</td>
+                  <td>Prove \(\mathrm{supp}\,\Delta \subset \overline{V}\) while \(\Delta_F(x)\sim e^{-m\sqrt{-x^2}}\) at spacelike \(x^2&lt;0\) without violating causality.</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">15</td>
+                  <td><div class="topic-subject">Weyl CCR, CAR \(C^*\)-Algebra &amp; Berezin</div></td>
+                  <td>Bounded Weyl unitaries \(W(f)=e^{i\hat{\phi}(f)}\), failure of Stone–von Neumann in \(\infty\) DOF, bounded fermionic CAR \(C^*\)-algebra (Schwarz 2024 §1.5–1.12; Woit Ch. 37–39; Haag).</td>
+                  <td>Grassmann algebras, Berezin integrals, \(\int\mathcal{D}\bar{\psi}\mathcal{D}\psi\,e^{-\bar{\psi}M\psi}=+\det M\) (fermion loop minus sign!) (Weinberg I Ch. 9.5; Altland–Simons Ch. 4).</td>
+                  <td>Prove \(\|\hat{c}(f)\|=\|f\|_2\) from \(C^*\)-norm identity and derive the Gaussian Grassmann generating determinant.</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">16</td>
+                  <td><div class="topic-subject">States \(\omega\), GNS Theorem &amp; \(\ConnW[J]\)</div></td>
+                  <td>Positive linear states \(\omega(A^*A)\ge 0\) and full Gelfand–Naimark–Segal (GNS) reconstruction \((\Hilb_\omega,\pi_\omega,\lvert\Omega_\omega\rangle)\) (Schwarz 2024 §1.3; Haag Ch. II).</td>
+                  <td>Connected generating functional \(\ConnW[J]=-i\ln\PartZ[J]\) canceling vacuum bubbles combinatorially (Weinberg I Ch. 4; Altland–Simons Ch. 4).</td>
+                  <td>Execute GNS explicitly for pure vs. thermal Gibbs states on \(\mathrm{Mat}_2(\C)\) and compute \(\Order(\lambda)\) connected \(\phi^4\) cumulants.</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">17</td>
+                  <td><div class="topic-subject">Cluster Decomposition &amp; 1PI Action \(\Geff[\phi]\)</div></td>
+                  <td>Weinberg's construction: how S-matrix cluster decomposition + Wigner states force local microcausal fields (Weinberg I Ch. 4–5; Schwarz 2024 §2.4).</td>
+                  <td>Legendre transform to 1PI effective action \(\Geff[\phi_{\mathrm{cl}}] = \Act[\phi_{\mathrm{cl}}] + \tfrac{i\hbar}{2}\mathrm{Tr}\ln \Act''[\phi_{\mathrm{cl}}]\) (Weinberg II Ch. 16; Altland–Simons Ch. 5).</td>
+                  <td>Prove connected correlators are trees of exact 1PI vertices \(\Geff^{(k)}\) and derive 1-loop \(V_{\mathrm{eff}}(\phi)\) determinant.</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">18</td>
+                  <td><div class="topic-subject">Background Field &amp; Ward–Takahashi</div></td>
+                  <td>Algebraic symmetry automorphisms \(\alpha_g\in\mathrm{Aut}(\Alg)\) and current-algebra commutator subtleties (Duncan Ch. 11–13).</td>
+                  <td>Background Field Method (\(\phi=\bar{\phi}+\eta\)), Schwinger–Dyson equations, and functional Ward–Takahashi identities in QED (Weinberg I Ch. 10.4; II Ch. 16.3; Schwartz Ch. 14).</td>
+                  <td>Derive \(q_\mu\Gamma^\mu(p',p)=S^{-1}(p')-S^{-1}(p)\) and exact photon transversality \(q_\mu\Pi^{\mu\nu}(q)=0\).</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">19</td>
+                  <td><div class="topic-subject">Wightman Axioms &amp; Tube Analyticity</div></td>
+                  <td>Wightman axioms, spectral cone \(P^\mu\in\overline{V}_+\), and Bargmann–Hall–Wightman analytic continuation to the extended forward tube \(\mathcal{T}'_{n-1}\) (Duncan Ch. 9–10; Streater–Wightman).</td>
+                  <td>Euclidean Schwinger functions, Osterwalder–Schrader reflection positivity preview, and momentum-space Wick rotation (Schwartz Ch. 14, 16).</td>
+                  <td>Prove forward-tube analyticity of \(\Wightman_2(x-y)\) and locate Euclidean points inside the extended tube.</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">20</td>
+                  <td><div class="topic-subject">CPT &amp; Spin–Statistics Theorems</div></td>
+                  <td>Jost points and complex Lorentz connectedness of \(-I_4\in\SO(4,\C)\), proving CPT and Spin–Statistics (Duncan Ch. 10; Streater–Wightman Ch. 4).</td>
+                  <td>Weinberg's causal S-matrix proof of Spin–Statistics and CPT from Lorentz invariance of time-ordering (Weinberg I Ch. 5).</td>
+                  <td>Prove wrong-statistics free spin-\(0\) or spin-\(1/2\) microcausal fields on a positive-norm Hilbert space vanish identically.</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">21</td>
+                  <td><div class="topic-subject">Haag's Theorem &amp; Haag–Kastler Nets</div></td>
+                  <td>Full proof of Haag's Theorem and transition to Haag–Kastler local nets \(O\mapsto\Alg(O)\) of bounded observables (Duncan Ch. 10.5; Haag Ch. II–III; Fewster–Rejzner).</td>
+                  <td>Why IR box + UV cutoff + wavefunction renormalization \(Z\) make Dyson perturbation theory work despite Haag's theorem!</td>
+                  <td>Prove unitary inequivalence of free Fock vacua with \(m_1\neq m_2\) on \(\R^3\) while verifying local unitary equivalence on bounded \(O\).</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">22</td>
+                  <td><div class="topic-subject">Källén–Lehmann, LSZ &amp; Unitarity</div></td>
+                  <td>Non-perturbative Källén–Lehmann spectral representation (\(\sigma(\mu^2)\ge 0\), \(0\le Z&lt;1\)) and Haag–Ruelle / LSZ scattering (Schwarz 2024 Ch. 2; Duncan Ch. 9.4).</td>
+                  <td>LSZ leg amputation, Optical Theorem \(2\,\mathrm{Im}\,\mathcal{M}(i\to i)=\sum_f\int\dd\Pi_f\lvert\mathcal{M}\rvert^2\), and Cutkosky cuts (Weinberg I Ch. 10.7; Schwartz Ch. 6, 24).</td>
+                  <td>Derive Källén–Lehmann spectral positivity \(0\le Z&lt;1\) and the Optical Theorem from \(S^\dagger S=\mathbf{1}\).</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">23</td>
+                  <td><div class="topic-subject">Tree-Level QED Cross Sections</div></td>
+                  <td>Inclusive scattering formalism and \(\SL(2,\C)\) spinor-helicity preview (Schwarz 2024 §2.7; Woit).</td>
+                  <td>QED Feynman rules, Dirac trace craft, \(e^+e^-\to\mu^+\mu^-\), and Compton scattering \(e^-\gamma\to e^-\gamma\) (Weinberg I Ch. 8; Schwartz Ch. 13).</td>
+                  <td>Compute \(\dd\sigma/\dd\Omega(e^+e^-\to\mu^+\mu^-)\) and verify \(k_{1\mu}\mathcal{M}^{\mu\nu}=0\) cancellation between \(s\)- and \(u\)-channels in Compton scattering.</td>
+                </tr>
+                <tr class="capstone-row">
+                  <td class="topic-num">24</td>
+                  <td><div class="topic-subject">Quarter II Capstone</div><span class="status-pill capstone">Consolidation</span></td>
+                  <td colspan="3"><strong>Joint Paper &amp; Colloquium:</strong> Connect Wightman tube analyticity to Euclidean path integrals, prove Källén–Lehmann positivity, compute the 1-loop scalar 1PI effective potential, and evaluate a polarized \(2\to 2\) QED cross section.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Quarter III Panel -->
+        <div class="syllabus-panel" data-tab-panel="q3">
+          <div class="table-wrap">
+            <table class="booktabs-table">
+              <thead>
+                <tr>
+                  <th style="width: 64px;">Wk</th>
+                  <th style="width: 20%;">Module</th>
+                  <th class="col-a" style="width: 26%;">Lens A (Algebraic &amp; Geometric)</th>
+                  <th class="col-b" style="width: 26%;">Lens B (Symmetry &amp; EFT)</th>
+                  <th class="col-bridge" style="width: 22%;">Bridge &amp; Anchor Deliverable</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="part-row"><td colspan="5">Quarter III (Weeks 25–36): Wilsonian Renormalization, Effective Field Theories &amp; Perturbative AQFT</td></tr>
+                <tr>
+                  <td class="topic-num">25</td>
+                  <td><div class="topic-subject">Wilsonian Shells vs. Wavefront Sets</div></td>
+                  <td>Why \(\Delta_F(x)^2\) fails at \(x=0\): wavefront sets \(\WF(u)\) and Hörmander's distribution product criterion (Fewster–Rejzner; Rejzner Ch. 4).</td>
+                  <td>Wilsonian RG shell integration \(\Lambda/b &lt; |k| &lt; \Lambda\); relevant, marginal, and irrelevant operators (Altland–Simons Ch. 8; Polchinski 1992).</td>
+                  <td>Verify \(\WF(\Delta_+)\) allows \(\Delta_+(x)^2\) everywhere while \(\Delta_F(x)^2\) fails at \(x=0\); compute Wilson–Fisher fixed point in \(d=4-\varepsilon\).</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">26</td>
+                  <td><div class="topic-subject">RG Flows &amp; Steinmann Scaling Degree</div></td>
+                  <td>Steinmann scaling degree \(\mathrm{sd}(u)\) and finite \(\partial^\alpha\delta(x)\) ambiguities when extending across \(x=0\) (Rejzner Ch. 5–6; Zeidler I).</td>
+                  <td>Theory-space RG flows, universality, and IR suppression \((E/\Lambda)^{d-4}\) explaining why low-energy physics looks renormalizable (Polchinski; Weinberg I Ch. 12).</td>
+                  <td>Extend \((x^2-i\varepsilon)^{-2}\) explicitly to \(\mathscr{D}'(\R^4)\) via test-function subtraction, showing two extensions differ by \(c\,\delta^{(4)}(x)\).</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">27</td>
+                  <td><div class="topic-subject">1-Loop \(\lambda\phi^4\), DimReg &amp; \(\MSbar\)</div></td>
+                  <td>Sub-diagonals \(x_i=x_j\) in configuration space \((\Mink)^n\) vs. superficial degree of divergence (Rejzner Ch. 6).</td>
+                  <td>Feynman parameters, \(d=4-\varepsilon\) DimReg, \(\MSbar\) vs. physical counterterms in \(\lambda\phi^4\) (Schwartz Ch. 15–18; Ryder Ch. 9).</td>
+                  <td>Compute 1-loop \(\delta_m, \delta_\lambda\) and renormalized \(\mathcal{M}(s,t,u)\) in \(\lambda\phi^4\) under \(\MSbar\) and on-shell schemes.</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">28</td>
+                  <td><div class="topic-subject">Epstein–Glaser Causal pAQFT</div></td>
+                  <td>Causal factorization \(S(g_1+g_2)=S(g_2)S(g_1)\) with \(g\in C_c^\infty\) building \(S(g)\) inductively without UV cutoffs or \(\infty-\infty\) (Rejzner Ch. 6; Fewster–Rejzner).</td>
+                  <td>BPHZ forest intuition: why nested and overlapping subdivergences always localize to polynomial counterterms (Weinberg I Ch. 12; Duncan Ch. 17).</td>
+                  <td>Execute \(n=2\) Epstein–Glaser renormalization of \(\mathopen{:}\phi^4\mathclose{:}\) and match directly against Week 27's \(\MSbar\) amplitude.</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">29</td>
+                  <td><div class="topic-subject">1-Loop QED I: Vacuum Polarization</div></td>
+                  <td>Källén–Lehmann positivity of \(\langle J^\mu J^\nu\rangle\) proving non-perturbatively the screening sign \(\beta(e)&gt;0\) in Abelian QED (Weinberg I Ch. 10.7–11.2).</td>
+                  <td>1-loop \(\Pi^{\mu\nu}(q)\) in DimReg, Uehling potential, running \(\alpha(q^2)\) from \(1/137\) to \(1/128\), Landau pole (Weinberg I Ch. 11; Schwartz Ch. 16).</td>
+                  <td>Compute \(\Pi(q^2)\), extract \(\beta(e)=e^3/(12\pi^2)\), and evaluate the Uehling short-distance Coulomb correction.</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">30</td>
+                  <td><div class="topic-subject">1-Loop QED II: \(Z_1=Z_2\) &amp; Schwinger \((g-2)_e\)</div></td>
+                  <td>Master Ward Identity constraints on renormalized time-ordered products.</td>
+                  <td>Electron self-energy, QED vertex, \(Z_1=Z_2\) charge universality, and Schwinger's \(a_e = (g-2)/2 = \alpha/(2\pi)\) (Weinberg I Ch. 11; Schwartz Ch. 17–19).</td>
+                  <td>Derive \(F_2(0)=\alpha/(2\pi)\) cold and explain its UV finiteness via EFT operator dimension \([\bar{\psi}\sigma^{\mu\nu}\psi F_{\mu\nu}]=5&gt;4\).</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">31</td>
+                  <td><div class="topic-subject">Callan–Symanzik &amp; Algebraic RG</div></td>
+                  <td>Stora–Popineau / Brunetti–Dütsch–Fredenhagen algebraic RG action on extension parameters (Rejzner Ch. 6.4).</td>
+                  <td>Callan–Symanzik RGEs, anomalous dimensions \(\gamma_\phi,\gamma_m\), and resummation of large logarithms \([\lambda\ln(Q/\mu)]^k\) (Weinberg II Ch. 18; Schwartz Ch. 23).</td>
+                  <td>Solve the \(n\)-point Callan–Symanzik PDE by characteristics and verify 1-loop leading-log resummation.</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">32</td>
+                  <td><div class="topic-subject">Top-Down EFT I: Decoupling &amp; Matching</div></td>
+                  <td>Low-momentum analyticity below heavy spectral thresholds \(s = M^2\).</td>
+                  <td>Appelquist–Carazzone decoupling, explicit threshold matching in \(\MSbar\) at \(\mu\approx M\), integrating out heavy fields at tree &amp; 1-loop order (Manohar §1–5; Burgess).</td>
+                  <td>Integrate out a heavy scalar \(S\) of mass \(M\) at tree and 1-loop level to match \(\phi^4\) and \(\phi^6/M^2\) Wilson coefficients.</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">33</td>
+                  <td><div class="topic-subject">EFT II: Fermi, Euler–Heisenberg &amp; Borchers</div></td>
+                  <td>Borchers equivalence classes in AQFT: local field redefinitions sharing the exact same on-shell \(S\)-matrix (Haag Ch. II.5).</td>
+                  <td>Fermi weak EFT, Euler–Heisenberg \(\gamma\gamma\to\gamma\gamma\) (\(\sigma\propto \omega^6/m_e^8\)), and EOM elimination of redundant EFT operators (Manohar §3–6; Burgess).</td>
+                  <td>Eliminate \(\phi^3\Box\phi/\Lambda^2\) via path-integral field redefinition and estimate optical \(\gamma\gamma\to\gamma\gamma\) scattering.</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">34</td>
+                  <td><div class="topic-subject">Operator Product Expansion (OPE)</div></td>
+                  <td>Short-distance asymptotics of local algebras and Zimmermann's normal-product OPE \(\Order_A(x)\Order_B(0)\sim\sum_C W_{AB}^C(x)\Order_C(0)\) (Weinberg II Ch. 20; Haag).</td>
+                  <td>Composite-operator renormalization, anomalous-dimension mixing matrices \(\gamma_{ij}\), UV–IR factorization (Weinberg II Ch. 20; Manohar §7).</td>
+                  <td>Compute 1-loop anomalous dimension of \(\tfrac{1}{2}\phi^2\) in \(\lambda\phi^4\) and diagonalize a \(2\times 2\) operator mixing matrix.</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">35</td>
+                  <td><div class="topic-subject">IR Divergences &amp; Non-Fock Coherent Sectors</div></td>
+                  <td>Failure of Fock space for dressed QED charges; Faddeev–Kulish coherent photon states &amp; Schwarz \(L\)-functionals (Schwarz 2024 §4.9; Haag Ch. VI).</td>
+                  <td>Soft bremsstrahlung, Bloch–Nordsieck / KLN IR cancellation in finite-resolution detectors (\(\Delta E\)), Sudakov logs (Weinberg I Ch. 13; Schwartz Ch. 20).</td>
+                  <td>Prove \(\Order(\alpha)\) virtual vertex IR divergence cancels identically against real soft emission \(\omega_\gamma &lt; \Delta E\).</td>
+                </tr>
+                <tr class="capstone-row">
+                  <td class="topic-num">36</td>
+                  <td><div class="topic-subject">Quarter III Capstone</div><span class="status-pill capstone">Consolidation</span></td>
+                  <td colspan="3"><strong>Joint Paper &amp; Colloquium:</strong> Compute \(\beta(\lambda)=\tfrac{3\lambda^2}{16\pi^2}\) three ways side-by-side (Wilsonian shell RG, \(\MSbar\) DimReg, and Epstein–Glaser diagonal distribution extension) and execute full 1-loop heavy-field EFT matching + RG running.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Quarter IV Panel -->
+        <div class="syllabus-panel" data-tab-panel="q4">
+          <div class="table-wrap">
+            <table class="booktabs-table">
+              <thead>
+                <tr>
+                  <th style="width: 64px;">Wk</th>
+                  <th style="width: 20%;">Module</th>
+                  <th class="col-a" style="width: 26%;">Lens A (Algebraic &amp; Geometric)</th>
+                  <th class="col-b" style="width: 26%;">Lens B (Symmetry &amp; EFT)</th>
+                  <th class="col-bridge" style="width: 22%;">Bridge &amp; Anchor Deliverable</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="part-row"><td colspan="5">Quarter IV (Weeks 37–48): Non-Abelian Gauge Theories, SSB, Anomalies &amp; Curved-Spacetime QFT</td></tr>
+                <tr>
+                  <td class="topic-num">37</td>
+                  <td><div class="topic-subject">Principal Bundles &amp; Classical Yang–Mills</div></td>
+                  <td>Compact \(\mathfrak{su}(N)\) roots/Casimirs, principal \(G\)-bundles, Ehresmann connection \(A\), curvature \(F=\dd A+A\wedge A\), Bianchi \(D_A F=0\) (Scheck Ch. 6; Georgi; Bick–Steffen).</td>
+                  <td>Non-Abelian covariant derivative, Yang–Mills action \(-\tfrac{1}{2g^2}\int\mathrm{tr}(F\wedge\star F)\), cubic &amp; quartic gluon vertices (Weinberg II Ch. 15; Ryder Ch. 7).</td>
+                  <td>Prove \(D_A^2\psi=F\psi\) and \(D_A F=0\) via bundle forms; compute \(C_2(\mathrm{fund}), C_2(\mathrm{adj})\) for \(\SU(N)\).</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">38</td>
+                  <td><div class="topic-subject">Gauge Orbits &amp; Faddeev–Popov Ghosts</div></td>
+                  <td>Space of connections \(\Alg/\mathcal{G}\), gauge slices, and Gribov horizon obstruction preview (Schwarz 1993; Weinberg II Ch. 15).</td>
+                  <td>Faddeev–Popov determinant \(\Delta_{\mathrm{FP}}[A]\) and anticommuting scalar ghosts \(\bar{c}^a,c^a\) (Weinberg II Ch. 15.5; Ryder Ch. 7.3; Schwartz Ch. 25).</td>
+                  <td>Verify optical-theorem cancellation of unphysical gluon polarizations against ghost loops in \(q\bar{q}\to gg\).</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">39</td>
+                  <td><div class="topic-subject">BRST Cohomology (\(s^2=0\))</div></td>
+                  <td>Chevalley–Eilenberg graded differential \(s^2=0\) and physical Hilbert space as cohomology \(\ker Q_{\BRST}/\mathrm{im}\,Q_{\BRST}\) (Weinberg II Ch. 15.7; Schwarz 1993).</td>
+                  <td>Gauge-fixing + ghosts as BRST coboundary \(s\Psi\), Zinn-Justin master equation, Slavnov–Taylor identities (Weinberg II Ch. 15, 17).</td>
+                  <td>Prove \(s^2=0\) from Jacobi identity and prove \(\dd\langle\psi_{\mathrm{phys}}\lvert S\rvert\phi_{\mathrm{phys}}\rangle/\dd\xi = 0\).</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">40</td>
+                  <td><div class="topic-subject">Yang–Mills \(\beta(g)\) &amp; Asymptotic Freedom</div></td>
+                  <td>Background connection split \(A=\bar{A}+q\) preserving manifest background gauge invariance of \(\Geff[\bar{A}]\) (\(Z_g Z_{\bar{A}}^{1/2}=1\)) (Weinberg II Ch. 17.4).</td>
+                  <td>Gross–Wilczek–Politzer 1-loop \(\beta(g)=-\tfrac{g^3}{16\pi^2}(\tfrac{11}{3}C_A-\tfrac{4}{3}T_F n_f)\), asymptotic freedom &amp; dimensional transmutation \(\Lambda_{\mathrm{QCD}}\) (Weinberg II Ch. 17.5; Schwartz Ch. 26).</td>
+                  <td>Derive the complete 1-loop Yang–Mills \(\beta\)-function in 2 pages via the background-field functional determinant!</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">41</td>
+                  <td><div class="topic-subject">Algebraic SSB vs. Goldstone's Theorem</div></td>
+                  <td>Algebraic SSB in Haag–Kastler nets: non-invariance of \(\omega_0\) under net automorphism \(\alpha_g\) &amp; unitarily disjoint infinite-volume GNS vacua (Haag Ch. III.3; Duncan Ch. 13).</td>
+                  <td>Non-perturbative proof of Goldstone's theorem from 1PI \(\Geff[\phi]\) (\(\dim G - \dim H\) massless modes) (Weinberg II Ch. 19; Altland–Simons Ch. 6).</td>
+                  <td>Prove Goldstone's theorem to all loop orders from \(\Geff[\phi]\) and check 1-loop \(m_\pi=0\) protection in \(\mathrm{O}(N)\to\mathrm{O}(N-1)\).</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">42</td>
+                  <td><div class="topic-subject">Coset Geometry \(G/H\) &amp; Chiral Perturbation Theory</div></td>
+                  <td>Homogeneous cosets \(G/H\) and Maurer–Cartan form \(U^{-1}\dd U\) decomposition (Weinberg II Ch. 19.6; Schwarz 1993).</td>
+                  <td>CCWZ realization, QCD ChPT \(U=\exp(i\pi^a\tau^a/f_\pi)\), Gell-Mann–Oakes–Renner relation, Weinberg ChPT power counting (Weinberg II Ch. 19; Weinberg 1979; Burgess).</td>
+                  <td>Derive Gell-Mann–Oakes–Renner and Weinberg's \(\pi^+\pi^-\to\pi^0\pi^0\) amplitude \(\mathcal{M}=(s-m_\pi^2)/f_\pi^2\).</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">43</td>
+                  <td><div class="topic-subject">Electroweak Higgs &amp; \(R_\xi\) Gauges</div></td>
+                  <td>Principal-bundle structure-group reduction \(G\to H\) and Elitzur's gauge-invariance insight (Scheck Ch. 6; van Suijlekom).</td>
+                  <td>Glashow–Weinberg–Salam \(\SU(2)_L\times\Ugrp(1)_Y\to\Ugrp(1)_{\mathrm{em}}\), \(W^\pm/Z^0\) masses, custodial \(\SU(2)_V\), \(R_\xi\) gauges &amp; Goldstone equivalence (Weinberg II Ch. 21; Schwartz Ch. 28–29).</td>
+                  <td>Diagonalize \((W_\mu^3,B_\mu)\to(Z_\mu,A_\mu)\), derive \(\cos\theta_W=M_W/M_Z\), and eliminate \(Z\)–Goldstone mixing in \(R_\xi\) gauge.</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">44</td>
+                  <td><div class="topic-subject">Chiral Anomaly, Fujikawa &amp; Index Theory</div></td>
+                  <td>Heat-kernel \(\mathrm{Tr}(\gamma_5 e^{-\not{D}^2/M^2})\) and Atiyah–Singer Index \(\operatorname{ind}(i\not\!D)=\tfrac{1}{16\pi^2}\int\mathrm{tr}(F\wedge F)\in\Z\) (Schwarz 1993; Bick–Steffen; Bilal).</td>
+                  <td>ABJ triangle diagram &amp; Fujikawa path-integral measure Jacobian; exact \(\pi^0\to\gamma\gamma\) decay rate proving \(N_c=3\) (Weinberg II Ch. 22; Bilal; Schwartz Ch. 30).</td>
+                  <td>Derive \(\partial_\mu J_5^\mu\) via Fujikawa's Jacobian and compute \(\Gamma(\pi^0\to\gamma\gamma)\approx 7.8\,\mathrm{eV}\) for \(N_c=3\).</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">45</td>
+                  <td><div class="topic-subject">SM Anomaly Cancellation &amp; Instantons</div></td>
+                  <td>\(\pi_3(\SU(2))=\Z\) Yang–Mills instantons, self-dual \(F=\pm\star F\), Chern–Simons 3-form, \(\theta\)-vacua (Schwarz 1993; Ryder Ch. 10).</td>
+                  <td>Gauge anomaly cancellation across one Standard Model generation (\(\SU(3)^2\Ugrp(1)_Y, \SU(2)^2\Ugrp(1)_Y, \Ugrp(1)_Y^3, \mathrm{Grav}^2\Ugrp(1)_Y\)) and 't Hooft matching (Weinberg II Ch. 22–23; Bilal).</td>
+                  <td>Verify all triangle &amp; global Witten anomalies vanish in one SM generation, fixing quark/lepton hypercharge ratios!</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">46</td>
+                  <td><div class="topic-subject">Curved Spacetime I: Weyl Net &amp; Bogoliubov</div></td>
+                  <td>Globally hyperbolic \((M,g)\), causal Green operator \(E=E^--E^+\), vacuum-free covariant Weyl algebra \(\mathcal{W}(M,g)\) (Wald Ch. 3–4; Fewster–Rejzner; Birrell–Davies Ch. 2–3).</td>
+                  <td>Mode mixing in non-stationary FRW universes, Bogoliubov coefficients \(\lvert\alpha\rvert^2-\lvert\beta\rvert^2=1\), cosmological particle creation (Birrell–Davies Ch. 3; Carroll Ch. 9).</td>
+                  <td>Derive Bogoliubov identities and compute exact particle creation \(\lvert\beta_k\rvert^2\) in an expanding \(1+1\mathrm{D}\) FRW universe.</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">47</td>
+                  <td><div class="topic-subject">Unruh Effect, KMS Nets &amp; Gravity as EFT</div></td>
+                  <td>Rindler wedge Unruh temperature \(T_U=a/(2\pi)\) via Bogoliubov modes &amp; Bisognano–Wichmann modular KMS theorem; Hadamard locally covariant pAQFT (Birrell–Davies; Wald Ch. 5; Haag Ch. V; Rejzner).</td>
+                  <td>General Relativity as a predictive low-energy EFT (\(R + c_1 R^2 + c_2 R_{\mu\nu}R^{\mu\nu}\) for \(E\ll M_{\mathrm{Pl}}\)) and Donoghue's quantum Newtonian potential correction (Burgess Ch. 10).</td>
+                  <td>Derive the thermal Unruh Bose spectrum \((e^{2\pi\omega/a}-1)^{-1}\), KMS periodicity, and \((E/M_{\mathrm{Pl}})^2\) graviton power counting.</td>
+                </tr>
+                <tr class="capstone-row">
+                  <td class="topic-num">48</td>
+                  <td><div class="topic-subject">Grand Program Symposium</div><span class="status-pill capstone">Culmination</span></td>
+                  <td colspan="3"><strong>Graduate Readiness Mini-Conference:</strong> Each fellow delivers a 30-minute seminar talk + 15-minute Q&amp;A and archives a 6–10 page dual-lens LaTeX paper uniting Lens A and Lens B on a chosen frontier topic.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 4 Capstones Summary Panel -->
+        <div class="syllabus-panel" data-tab-panel="capstones">
+          <div class="table-wrap">
+            <table class="booktabs-table">
+              <thead>
+                <tr>
+                  <th style="width: 85px;">Week</th>
+                  <th style="width: 24%;">Capstone Milestone</th>
+                  <th>Unifying Structural (Lens A) &amp; Effective (Lens B) Synthesis Deliverable</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="topic-num">Wk 12</td>
+                  <td class="topic-subject">Quarter I Capstone</td>
+                  <td>Self-contained derivation of \(\Spin^+(1,3)\cong\SL(2,\C)\) and Weyl/Majorana/Dirac spinors from \(\Cl(1,3)\), Wigner's \(\SU(2)\) &amp; \(\ISO(2)\) UIRs, and the complete \(C,P,T\)-audited \(d\le 6\) scalar-fermion-\(\Ugrp(1)\) effective Lagrangian.</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">Wk 24</td>
+                  <td class="topic-subject">Quarter II Capstone</td>
+                  <td>Logical chain from Wightman spectral cone \(\to\) forward-tube analyticity \(\to\) Wick rotation &amp; CPT, Haag's theorem vs. local nets, Källén–Lehmann positivity \(0\le Z&lt;1\), 1-loop 1PI \(V_{\mathrm{eff}}(\phi)\), and a polarized tree QED cross section.</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">Wk 36</td>
+                  <td class="topic-subject">Quarter III Capstone</td>
+                  <td>Three-way computation of \(\beta(\lambda)=\tfrac{3\lambda^2}{16\pi^2}\) (Wilsonian momentum-shell integration, continuum \(\MSbar\) DimReg, and cutoff-free Epstein–Glaser distribution extension) plus 1-loop heavy-scalar decoupling &amp; EFT matching.</td>
+                </tr>
+                <tr>
+                  <td class="topic-num">Wk 48</td>
+                  <td class="topic-subject">Grand Program Symposium</td>
+                  <td>Individual 6–10 page monograph paper + 30-minute talk (e.g., <em>SM Anomaly Cancellation &amp; Index Geometry</em>, <em>Bisognano–Wichmann Modular Theory &amp; Unruh KMS States</em>, <em>CCWZ Chiral Perturbation Theory</em>, or <em>BRST Cohomology &amp; Asymptotic Freedom</em>).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <p id="roadmap-empty" class="empty-state">
+          No syllabus weeks match your search query.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 04: Seminar Methodology & Weekly Cadence -->
+    <section id="methodology" class="content-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">Section 04</span>
+          <h2 class="section-title">
+            How We Learn Together: Synchronized Seminar Methodology
+          </h2>
+          <p class="section-desc">
+            Designed around a realistic <strong>5.5 hours/week target</strong> with an explicit <strong>4.0 hours/week busy-week floor</strong>, ensuring consistent momentum across all 48 weeks without burnout.
+          </p>
+        </div>
+
+        <div class="roles-grid">
+          <article class="role-card">
+            <h3>Structural Lead</h3>
+            <span class="role-subtitle">Lens A · 30-Min Board Derivation</span>
+            <p>Presents coordinate-free definitions, algebraic/topological hypotheses, and the week's key theorem sketch on a blackboard or shared tablet—exposing where naive textbook manipulations break down.</p>
+          </article>
+
+          <article class="role-card role-b">
+            <h3>Effective &amp; Calc Lead</h3>
+            <span class="role-subtitle">Lens B · 30-Min Scaling &amp; Problem</span>
+            <p>Walks through dimensional power counting, symmetry invariants, functional or diagrammatic methods, and presents a complete blank-sheet solution to the weekly Anchor Problem.</p>
+          </article>
+
+          <article class="role-card role-bridge">
+            <h3>Bridge Scribe &amp; Reviewer</h3>
+            <span class="role-subtitle">Synthesis · 25-Min Debate + LaTeX Note</span>
+            <p>Moderates the 25-minute Dual-Lens Bridge discussion, typesets a crisp 2–4 page summary using <code>weekly-session.tex</code>, and peer-reviews pull requests into <code>quarters/qX/</code>.</p>
+          </article>
+        </div>
+
+        <div class="methodology-split">
+          <div class="table-wrap">
+            <table class="booktabs-table">
+              <thead>
+                <tr>
+                  <th>Weekly Block / Live Slot</th>
+                  <th>Standard</th>
+                  <th>Floor</th>
+                  <th>Deliverable &amp; Focus</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="part-row"><td colspan="4">Individual Preparation Before Live Session</td></tr>
+                <tr>
+                  <td class="topic-subject">1. Active Reading</td>
+                  <td class="topic-num">2.00 h</td>
+                  <td class="topic-num">1.50 h</td>
+                  <td>15–25 core pages; blank-sheet reconstruction every 3–4 pages; log 1 sharp question.</td>
+                </tr>
+                <tr>
+                  <td class="topic-subject">2. Anchor Problem</td>
+                  <td class="topic-num">1.75 h</td>
+                  <td class="topic-num">1.00 h</td>
+                  <td>Solve weekly Anchor Problem (mandatory) + Lead presentation prep in Standard weeks.</td>
+                </tr>
+                <tr class="part-row"><td colspan="4">Synchronous Weekly Live Seminar (90–105 Minutes)</td></tr>
+                <tr>
+                  <td class="topic-subject">3a. Lens A + Lens B Blocks</td>
+                  <td class="topic-num">1.05 h</td>
+                  <td class="topic-num">0.95 h</td>
+                  <td>5m convention check + 30m Structural Lead + 30m Effective/Calc Lead.</td>
+                </tr>
+                <tr>
+                  <td class="topic-subject">3b. Bridge &amp; Handoff</td>
+                  <td class="topic-num">0.70 h</td>
+                  <td class="topic-num">0.55 h</td>
+                  <td>25m Bridge Question synthesis + 15m problem audit &amp; cyclic role rotation for Week \(k+1\).</td>
+                </tr>
+                <tr class="capstone-row">
+                  <td class="topic-subject">Total Weekly Investment</td>
+                  <td class="topic-num">5.50 h</td>
+                  <td class="topic-num">4.00 h</td>
+                  <td><strong>220–275 focused hours/year</strong> (2-semester grad QFT + math-physics seminar).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <aside class="scholium-box">
+            <h3>
+              Five Habits for Graduate QFT Mastery
+            </h3>
+            <ol>
+              <li><strong>Blank-Sheet Rule:</strong> Close the monograph every 3–4 pages and re-derive on blank paper.</li>
+              <li><strong>\(0\mathrm{D} / 0+1\mathrm{D}\) Toy-Model Reflex:</strong> Test Grassmann, Schwinger–Dyson, RG, and Faddeev–Popov identities on finite integrals or QM oscillators first.</li>
+              <li><strong>Dimension &amp; Symmetry Pre-Audit:</strong> Audit \([\Order]\), \(\SL(2,\C)\) indices, and \(C,P,T\) before integrating.</li>
+              <li><strong>Smearing Sanity Check:</strong> When meeting \(\delta(\bm{0})\) or \(\hat{\phi}(x)^2\), smear with \(f\in\Schwartz(\Mink)\) on a bounded diamond \(O\).</li>
+              <li><strong>Convention Lock:</strong> Repo notes use \(\eta=\mathrm{diag}(+,-,-,-)\); see <a href="https://github.com/Julian-L-Avila/Road-to-QFT/blob/main/METHODOLOGY.md" target="_blank" rel="noopener"><code>METHODOLOGY.md</code></a> for instant Weinberg \((-,+,+,+)\) sign translation.</li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: What We Will Have Learned by Week 48 -->
+    <section id="outcomes" class="content-section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">Section 05</span>
+          <h2 class="section-title">
+            What We Will Have Learned by Week 48: Graduate Readiness
+          </h2>
+          <p class="section-desc">
+            Eight benchmark derivations every fellow will execute cold from a blank sheet of paper, alongside two-eyed conceptual fluency for M.Sc. theses and Ph.D. qualifying interviews.
+          </p>
+        </div>
+
+        <div class="outcomes-grid">
+          <article class="outcome-card">
+            <span class="outcome-num">Competency 01 · Spin &amp; Wigner</span>
+            <h3>Spinors &amp; Gauge Redundancy from First Principles</h3>
+            <p>Construct \(\Cl(1,3)\), prove \(\Spin^+(1,3)\cong\SL(2,\C)\), derive Weyl/Majorana/Dirac spinors geometrically, and classify massive \(\SU(2)\) and massless \(\ISO(2)\) Poincaré UIRs—explaining why \(h=\pm 1\) demands gauge invariance.</p>
+          </article>
+
+          <article class="outcome-card">
+            <span class="outcome-num">Competency 02 · Algebras &amp; Axioms</span>
+            <h3>Distributions, GNS, CPT, Spin–Statistics &amp; Haag</h3>
+            <p>Explain why quantum fields must be smeared over \(\Schwartz(\Mink)\), reconstruct Hilbert spaces via GNS, and trace rigorous proofs of CPT, Spin–Statistics, and Haag's Theorem in Wightman and Haag–Kastler frameworks.</p>
+          </article>
+
+          <article class="outcome-card">
+            <span class="outcome-num">Competency 03 · Functional Methods</span>
+            <h3>Path Integrals, 1PI Action \(\Geff[\phi]\) &amp; Spectral Bounds</h3>
+            <p>Evaluate bosonic and Grassmann path integrals, pass from \(\PartZ[J]\to\ConnW[J]\to\Geff[\phi_{\mathrm{cl}}]\) via background fields, derive functional Ward identities, and prove Källén–Lehmann positivity \(0\le Z&lt;1\).</p>
+          </article>
+
+          <article class="outcome-card">
+            <span class="outcome-num">Competency 04 · UV Renormalization</span>
+            <h3>Three-Way Renormalization Without Hand-Waving</h3>
+            <p>Compute 1-loop renormalization, \(\beta\)-functions, and Schwinger's \(a_e=\alpha/(2\pi)\) via Wilsonian momentum shells, continuum \(\MSbar\) DimReg, and cutoff-free Epstein–Glaser causal distribution extension.</p>
+          </article>
+
+          <article class="outcome-card">
+            <span class="outcome-num">Competency 05 · EFT Craftsmanship</span>
+            <h3>Decoupling, Matching &amp; Chiral Perturbation Theory</h3>
+            <p>Integrate out heavy fields at tree and 1-loop order (Fermi &amp; Euler–Heisenberg EFTs), eliminate redundant operators via Borchers/EOM field redefinitions, and build CCWZ pion coset Lagrangians.</p>
+          </article>
+
+          <article class="outcome-card">
+            <span class="outcome-num">Competency 06 · Yang–Mills &amp; BRST</span>
+            <h3>Principal Bundles, Ghosts &amp; Asymptotic Freedom</h3>
+            <p>Translate between Ehresmann bundle connections \(F=\dd A+A\wedge A\) and Faddeev–Popov ghosts, isolate physical states via nilpotent BRST cohomology, and compute the 1-loop Yang–Mills \(\beta\)-function.</p>
+          </article>
+
+          <article class="outcome-card">
+            <span class="outcome-num">Competency 07 · SSB &amp; Anomalies</span>
+            <h3>Electroweak Higgs, Fujikawa Jacobian &amp; Index Theory</h3>
+            <p>Contrast algebraic GNS vacuum breaking with \(V_{\mathrm{eff}}\) minimization, derive the \(W^\pm/Z^0/\gamma\) mass spectrum, compute \(\pi^0\to\gamma\gamma\) from the chiral anomaly &amp; \(\operatorname{ind}(i\not\!D)\), and verify SM anomaly cancellation.</p>
+          </article>
+
+          <article class="outcome-card">
+            <span class="outcome-num">Competency 08 · Curved Space &amp; Gravity</span>
+            <h3>Bogoliubov Modes, Unruh KMS States &amp; GR as EFT</h3>
+            <p>Quantize fields on globally hyperbolic \((M,g)\), derive the thermal Unruh temperature \(T_U=a/(2\pi)\) via Rindler Bogoliubov modes and Bisognano–Wichmann modular KMS theory, and treat GR as an EFT below \(M_{\mathrm{Pl}}\).</p>
+          </article>
+        </div>
+
+        <div class="table-wrap">
+          <table class="booktabs-table">
+            <thead>
+              <tr>
+                <th style="width: 22%;">Foundational Question</th>
+                <th class="col-a" style="width: 39%;">Lens A Answer (Algebraic / Geometric)</th>
+                <th class="col-b" style="width: 39%;">Lens B Answer (Symmetry / EFT)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="topic-subject">What is a particle?</td>
+                <td>An element of a Wigner UIR of \(\UPoincare\) in flat space; on general curved spacetimes, only an approximate concept tied to Killing symmetries, replaced fundamentally by local field algebras \(\Alg(O)\).</td>
+                <td>An isolated single-particle pole of the renormalized 2-point Green's function in the Källén–Lehmann spectral decomposition, extracted asymptotically via LSZ reduction.</td>
+              </tr>
+              <tr>
+                <td class="topic-subject">Why do UV loop integrals diverge?</td>
+                <td>Time-ordered propagators \(\Delta_F\) are distributions whose wavefront sets violate Hörmander's multiplication criterion on the coincidence diagonal \(x_i = x_j\).</td>
+                <td>Continuum loop integrals extrapolate a low-energy effective theory beyond its cutoff \(\Lambda\); unresolved UV physics is parameterized cleanly by local counterterms of dimension \(\Delta \le 4\).</td>
+              </tr>
+              <tr>
+                <td class="topic-subject">Why does gauge symmetry exist?</td>
+                <td>Comparing matter fibres across local trivializations of a principal \(G\)-bundle requires an Ehresmann connection 1-form \(A\) transforming inhomogeneously under bundle transitions.</td>
+                <td>Embedding massless Wigner helicity \(h=\pm 1\) states into a local Lorentz four-vector \(A_\mu\) introduces unphysical polarizations that decouple consistently only under local redundancy.</td>
+              </tr>
+              <tr>
+                <td class="topic-subject">What is spontaneous symmetry breaking?</td>
+                <td>An automorphism \(\alpha_g \in \mathrm{Aut}(\Alg)\) preserves local dynamics, but the GNS vacuum state \(\omega_0\) is non-invariant, yielding unitarily inequivalent representations in infinite volume.</td>
+                <td>The quantum 1PI effective potential \(V_{\mathrm{eff}}(\phi)\) minimizes away from the symmetric origin, reorganizing IR degrees of freedom into massless Goldstone coset pions or Higgsed vectors.</td>
+              </tr>
+              <tr>
+                <td class="topic-subject">What is a quantum anomaly?</td>
+                <td>A topological obstruction governed by the Atiyah–Singer Dirac index \(\operatorname{ind}(i\not\!D)\) and non-trivial cohomology on gauge orbit space.</td>
+                <td>A classical symmetry of \(\Act[\Phi]\) whose fermionic path-integral measure \(\mathcal{D}\psi\mathcal{D}\bar{\psi}\) picks up a non-trivial Jacobian that no local counterterm can remove.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 06: LaTeX Authoring Kit -->
+    <section id="templates" class="content-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">Section 06</span>
+          <h2 class="section-title">
+            LaTeX Monograph Kit &amp; Shared <code>qft-macros.sty</code>
+          </h2>
+          <p class="section-desc">
+            Root <code>.latexmkrc</code> automatically resolves <code>common/qft-macros.sty</code> and <code>bibliography/references.bib</code> from any subdirectory. All <code>.tex</code> and <code>.sty</code> files enforce <code>≤ 80</code> characters per line and <code>umask 022</code> permissions via <code>make check</code>.
+          </p>
+        </div>
+
+        <div class="kit-grid">
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <div class="code-block-card">
+              <div class="code-block-head">
+                <span>Quick Start — New Weekly Seminar Note</span>
+                <button class="copy-btn" type="button" data-copy-target="cmd-note">Copy</button>
+              </div>
+              <pre id="cmd-note">umask 022 &amp;&amp; mkdir -p quarters/q1-spacetime-spin-symmetries/notes
+umask 022 &amp;&amp; cp templates/weekly-session.tex \
+  quarters/q1-spacetime-spin-symmetries/notes/week-01-minkowski.tex
+latexmk -pdf -cd quarters/q1-spacetime-spin-symmetries/notes/week-01-minkowski.tex
+make check</pre>
+            </div>
+
+            <div class="code-block-card">
+              <div class="code-block-head">
+                <span>Quick Start — New Weekly Problem Sheet</span>
+                <button class="copy-btn" type="button" data-copy-target="cmd-prob">Copy</button>
+              </div>
+              <pre id="cmd-prob">umask 022 &amp;&amp; mkdir -p quarters/q1-spacetime-spin-symmetries/problems
+umask 022 &amp;&amp; cp templates/problem-sheet.tex \
+  quarters/q1-spacetime-spin-symmetries/problems/week-01-solution.tex
+latexmk -pdf -cd quarters/q1-spacetime-spin-symmetries/problems/week-01-solution.tex
+make check</pre>
+            </div>
+          </div>
+
+          <div class="scholium-box">
+            <h3><code>common/qft-macros.sty</code> · Shared Environments &amp; Macros</h3>
+            <p>
+              Provides four color-coded <code>tcolorbox</code> environments—<code>lensabox</code> (Navy), <code>lensbbox</code> (Amber), <code>bridgebox</code> (Teal), and <code>milestonebox</code>—plus unified mathematical physics operators:
+            </p>
+
+            <div class="macro-list">
+              <code>\Mink</code>
+              <code>\Cl</code>
+              <code>\Pin</code>
+              <code>\Spin</code>
+              <code>\SL</code>
+              <code>\SO</code>
+              <code>\SU</code>
+              <code>\UPoincare</code>
+              <code>\Lie{g}</code>
+              <code>\fslash{D}</code>
+              <code>\Hilb</code>
+              <code>\Fock</code>
+              <code>\Alg</code>
+              <code>\Schwartz</code>
+              <code>\TempDist</code>
+              <code>\Wightman</code>
+              <code>\WF</code>
+              <code>\Lag</code>
+              <code>\Act</code>
+              <code>\PartZ</code>
+              <code>\ConnW</code>
+              <code>\Geff</code>
+              <code>\MSbar</code>
+              <code>\BRST</code>
+              <code>\normord{\phi^4}</code>
+              <code>\timeord</code>
+            </div>
+
+            <div class="card-actions" style="margin-top: 1.15rem;">
+              <a class="doc-link pdf" href="templates/weekly-session.pdf" target="_blank" rel="noopener">Session Note PDF</a>
+              <a class="doc-link pdf" href="templates/problem-sheet.pdf" target="_blank" rel="noopener">Problem Sheet PDF</a>
+              <a class="doc-link tex" href="common/qft-macros.sty" target="_blank" rel="noopener">qft-macros.sty</a>
+              <a class="doc-link tex" href="Makefile" target="_blank" rel="noopener">Makefile</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 07: Audited Shared Library & Prioritized Requests -->
+    <section id="bibliography" class="content-section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-number">Section 07</span>
+          <h2 class="section-title">
+            Audited <code>~/Bücher</code> Library &amp; Acquisition Plan
+          </h2>
+          <p class="section-desc">
+            Filter between monographs already available today in <code>~/Bücher</code>, Priority Tier 1 acquisitions needed by Quarter II, Tier 2 specialized references, and open-access <code>arXiv</code> lecture notes. Click <strong>Copy BibTeX</strong> on any entry.
+          </p>
+        </div>
+
+        <div class="toolbar" role="region" aria-label="Bibliography filter and search">
+          <button class="filter-btn active" data-bib-filter="all" type="button">
+            All Core Works (20)
+          </button>
+          <button class="filter-btn" data-bib-filter="buecher" type="button">
+            Ready in ~/Bücher (10)
+          </button>
+          <button class="filter-btn" data-bib-filter="tier1" type="button">
+            Tier 1 Request (4)
+          </button>
+          <button class="filter-btn" data-bib-filter="tier2" type="button">
+            Tier 2 Reference (4)
+          </button>
+          <button class="filter-btn" data-bib-filter="arxiv" type="button">
+            Free arXiv Notes (2+)
+          </button>
+
+          <div class="search-wrap">
+            <label for="bib-search" class="sr-only">Filter bibliography</label>
+            <input id="bib-search" class="search-input" type="search" placeholder="Filter books by author, topic, or tier..." />
+          </div>
+        </div>
+
+        <div class="bib-grid" id="bib-grid">
+          <!-- Ready in ~/Bücher -->
+          <article class="bib-card" data-bib-status="buecher">
+            <div class="bib-head">
+              <span class="bib-abbr">~/Bücher · Lens A + B</span>
+              <span class="bib-year">Q1–Q3 · 2013</span>
+            </div>
+            <div class="bib-title">The Quantum Theory of Fields, Vol. 1: Foundations</div>
+            <div class="bib-authors">Steven Weinberg</div>
+            <div class="bib-pub">Cambridge University Press · Physik/Weinberg, Steven/</div>
+            <div class="bib-role">Master bridge text: Wigner Poincaré UIRs (Ch. 2), cluster decomposition &amp; causal fields (Ch. 3–5), path integrals (Ch. 9), Källén–Lehmann bounds (Ch. 10), 1-loop QED &amp; IR theorems (Ch. 11–13).</div>
+            <div class="bib-actions">
+              <button class="doc-link" type="button" data-copy-bib="weinbergQuantumTheoryFields2013">Copy BibTeX</button>
+            </div>
+          </article>
+
+          <article class="bib-card" data-bib-status="buecher">
+            <div class="bib-head">
+              <span class="bib-abbr">~/Bücher · Lens A</span>
+              <span class="bib-year">Q2–Q3 · 2024</span>
+            </div>
+            <div class="bib-title">Quantum Mechanics and Quantum Field Theory from Algebraic and Geometric Viewpoints</div>
+            <div class="bib-authors">Albert S. Schwarz</div>
+            <div class="bib-pub">SpringerBriefs in Physics · Physik/Schwarz, Albert S./</div>
+            <div class="bib-role">Concise 130-page monograph on \(*\)-algebras, GNS construction, Weyl/Grassmann/Clifford algebras, Fock space, LSZ scattering without ad-hoc fields, and QED IR resolution (paired with Schwarz 1993 <em>QFT and Topology</em>).</div>
+            <div class="bib-actions">
+              <button class="doc-link" type="button" data-copy-bib="schwarzQMQFTAlgebraicGeometric2024">Copy BibTeX</button>
+            </div>
+          </article>
+
+          <article class="bib-card" data-bib-status="buecher">
+            <div class="bib-head">
+              <span class="bib-abbr">~/Bücher · Lens A</span>
+              <span class="bib-year">Q1–Q2 · 2017</span>
+            </div>
+            <div class="bib-title">Quantum Theory, Groups and Representations: An Introduction</div>
+            <div class="bib-authors">Peter Woit</div>
+            <div class="bib-pub">Springer · Physik/Woit, Peter/</div>
+            <div class="bib-role">Accessible graduate bridge on Lie algebras, projective representations, Bargmann's theorem, Clifford/Spin groups, Weyl CCR algebra, and Poincaré UIRs (backed by Hall 2013).</div>
+            <div class="bib-actions">
+              <button class="doc-link" type="button" data-copy-bib="woitQuantumTheoryGroups2017">Copy BibTeX</button>
+            </div>
+          </article>
+
+          <article class="bib-card" data-bib-status="buecher">
+            <div class="bib-head">
+              <span class="bib-abbr">~/Bücher · Lens A</span>
+              <span class="bib-year">Q1 · 2012</span>
+            </div>
+            <div class="bib-title">The Geometry of Minkowski Spacetime</div>
+            <div class="bib-authors">Gregory L. Naber</div>
+            <div class="bib-pub">Springer · 2nd ed. · Physik/Naber, Gregory L./</div>
+            <div class="bib-role">Week 01–04 anchor: coordinate-free causal cones, \(\mathrm{O}(1,3)\) connected components, and \(\SL(2,\C)\) spinor transformations.</div>
+            <div class="bib-actions">
+              <button class="doc-link" type="button" data-copy-bib="naberGeometryMinkowski2012">Copy BibTeX</button>
+            </div>
+          </article>
+
+          <article class="bib-card" data-bib-status="buecher">
+            <div class="bib-head">
+              <span class="bib-abbr">~/Bücher · Lens A</span>
+              <span class="bib-year">Q1 · 2016</span>
+            </div>
+            <div class="bib-title">An Introduction to Clifford Algebras and Spinors</div>
+            <div class="bib-authors">Jayme Vaz Jr. &amp; Roldão da Rocha Jr.</div>
+            <div class="bib-pub">Oxford University Press · Mathematik/Vaz, Jayme Jr.../</div>
+            <div class="bib-role">Primary spinor text: \(\Cl(1,3)\) vs. \(\Cl(3,1)\), \(\Pin/\Spin\) double covers, algebraic vs. classical Weyl/Majorana/Dirac spinors, and Fierz identities (with Rodrigues &amp; de Oliveira 2010 and Doran &amp; Lasenby 2013).</div>
+            <div class="bib-actions">
+              <button class="doc-link" type="button" data-copy-bib="vazRochaCliffordSpinors2016">Copy BibTeX</button>
+            </div>
+          </article>
+
+          <article class="bib-card" data-bib-status="buecher">
+            <div class="bib-head">
+              <span class="bib-abbr">~/Bücher · Lens A</span>
+              <span class="bib-year">Q1 · 2001</span>
+            </div>
+            <div class="bib-title">Clifford Algebras and Spinors</div>
+            <div class="bib-authors">Pertti Lounesto</div>
+            <div class="bib-pub">Cambridge University Press · 2nd ed. · Mathematik/Lounesto, Pertti/</div>
+            <div class="bib-role">Definitive treatment of the 16 spinor bilinear covariants, Fierz identities, and Clifford periodicity classifications.</div>
+            <div class="bib-actions">
+              <button class="doc-link" type="button" data-copy-bib="lounestoCliffordAlgebrasSpinors2001">Copy BibTeX</button>
+            </div>
+          </article>
+
+          <article class="bib-card" data-bib-status="buecher">
+            <div class="bib-head">
+              <span class="bib-abbr">~/Bücher · Lens A + B</span>
+              <span class="bib-year">Q1, Q4 · 2012</span>
+            </div>
+            <div class="bib-title">Classical Field Theory: On Electrodynamics, Non-Abelian Gauge Theories and Gravitation</div>
+            <div class="bib-authors">Florian Scheck</div>
+            <div class="bib-pub">Springer · Physik/Scheck, Florian/</div>
+            <div class="bib-role">Exterior-form Maxwell equations, Noether &amp; Belinfante stress tensors (Ch. 4–5), and principal fibre-bundle connections for Yang–Mills theory (Ch. 6).</div>
+            <div class="bib-actions">
+              <button class="doc-link" type="button" data-copy-bib="scheckClassicalFieldTheory2012">Copy BibTeX</button>
+            </div>
+          </article>
+
+          <article class="bib-card" data-bib-status="buecher">
+            <div class="bib-head">
+              <span class="bib-abbr">~/Bücher · Lens B</span>
+              <span class="bib-year">Q1–Q4 · 2008</span>
+            </div>
+            <div class="bib-title">Quantum Field Theory (2nd Edition)</div>
+            <div class="bib-authors">Lewis H. Ryder</div>
+            <div class="bib-pub">Cambridge University Press · Physik/Ryder, Lewis H./</div>
+            <div class="bib-role">Clear path-integral introduction to generating functionals \(\PartZ[J]\), Faddeev–Popov ghosts, BRST symmetry, Goldstone/Higgs SSB, and instantons.</div>
+            <div class="bib-actions">
+              <button class="doc-link" type="button" data-copy-bib="ryderQuantumFieldTheory2008">Copy BibTeX</button>
+            </div>
+          </article>
+
+          <article class="bib-card" data-bib-status="buecher">
+            <div class="bib-head">
+              <span class="bib-abbr">~/Bücher · Lens B</span>
+              <span class="bib-year">Q2–Q4 · 2010</span>
+            </div>
+            <div class="bib-title">Condensed Matter Field Theory (2nd Edition)</div>
+            <div class="bib-authors">Alexander Altland &amp; Ben D. Simons</div>
+            <div class="bib-pub">Cambridge University Press · Physik/Altland, Alexander.../</div>
+            <div class="bib-role">Superb functional-integral pedagogy: bosonic/Grassmann path integrals (Ch. 3–4), saddle-point 1PI action (Ch. 5), symmetry breaking (Ch. 6), and Wilsonian RG (Ch. 8).</div>
+            <div class="bib-actions">
+              <button class="doc-link" type="button" data-copy-bib="altlandSimonsCondensedMatterFT2010">Copy BibTeX</button>
+            </div>
+          </article>
+
+          <article class="bib-card" data-bib-status="buecher">
+            <div class="bib-head">
+              <span class="bib-abbr">~/Bücher · Lens A + B</span>
+              <span class="bib-year">Q4 · 1984</span>
+            </div>
+            <div class="bib-title">Quantum Fields in Curved Space</div>
+            <div class="bib-authors">N. D. Birrell &amp; P. C. W. Davies</div>
+            <div class="bib-pub">Cambridge University Press · Physik/Birrell, N. D.../</div>
+            <div class="bib-role">Curved-spacetime mode expansions, Bogoliubov transformations, FRW particle creation, Rindler wedge Unruh effect, and \(\langle T_{\mu\nu}\rangle\) renormalization.</div>
+            <div class="bib-actions">
+              <button class="doc-link" type="button" data-copy-bib="birrellDaviesCurvedSpace1984">Copy BibTeX</button>
+            </div>
+          </article>
+
+          <!-- Tier 1 Priority Requests -->
+          <article class="bib-card" data-bib-status="tier1">
+            <div class="bib-head">
+              <span class="bib-abbr tier1">Request Tier 1 · Needed Wk 17</span>
+              <span class="bib-year">Q2–Q4 · 1996</span>
+            </div>
+            <div class="bib-title">The Quantum Theory of Fields, Vol. 2: Modern Applications</div>
+            <div class="bib-authors">Steven Weinberg</div>
+            <div class="bib-pub">Cambridge University Press · ISBN 978-0-521-55002-4</div>
+            <div class="bib-role">Essential Lens B backbone missing from <code>~/Bücher</code>: 1PI background field method (Ch. 16), Yang–Mills &amp; BRST (Ch. 15, 17), RG &amp; OPE (Ch. 18, 20), ChPT (Ch. 19), electroweak SSB (Ch. 21), and anomalies (Ch. 22).</div>
+            <div class="bib-actions">
+              <button class="doc-link" type="button" data-copy-bib="weinbergQFTVol2_1996">Copy BibTeX</button>
+            </div>
+          </article>
+
+          <article class="bib-card" data-bib-status="tier1">
+            <div class="bib-head">
+              <span class="bib-abbr tier1">Request Tier 1 · Needed Wk 13</span>
+              <span class="bib-year">Q2–Q3 · 2012</span>
+            </div>
+            <div class="bib-title">The Conceptual Framework of Quantum Field Theory</div>
+            <div class="bib-authors">Anthony Duncan</div>
+            <div class="bib-pub">Oxford University Press · ISBN 978-0-19-957326-4</div>
+            <div class="bib-role">Unmatched bridge between Weinberg and axiomatic QFT: lucid physicist-friendly proofs of Wightman analyticity, CPT, Spin–Statistics, Haag's theorem, and Haag–Ruelle scattering.</div>
+            <div class="bib-actions">
+              <button class="doc-link" type="button" data-copy-bib="duncanConceptualFrameworkQFT2012">Copy BibTeX</button>
+            </div>
+          </article>
+
+          <article class="bib-card" data-bib-status="tier1">
+            <div class="bib-head">
+              <span class="bib-abbr tier1">Request Tier 1 · Needed Wk 15</span>
+              <span class="bib-year">Q2–Q4 · 1996</span>
+            </div>
+            <div class="bib-title">Local Quantum Physics: Fields, Particles, Algebras (2nd ed.)</div>
+            <div class="bib-authors">Rudolf Haag</div>
+            <div class="bib-pub">Springer · ISBN 978-3-540-61049-6</div>
+            <div class="bib-role">Foundational primary monograph for Lens A: Haag–Kastler local nets \(O\mapsto\Alg(O)\), GNS representations, Borchers classes, algebraic SSB, and modular KMS / Bisognano–Wichmann Unruh physics.</div>
+            <div class="bib-actions">
+              <button class="doc-link" type="button" data-copy-bib="haagLocalQuantumPhysics1996">Copy BibTeX</button>
+            </div>
+          </article>
+
+          <article class="bib-card" data-bib-status="tier1">
+            <div class="bib-head">
+              <span class="bib-abbr tier1">Request Tier 1 · Needed Wk 19</span>
+              <span class="bib-year">Q2–Q4 · 2014</span>
+            </div>
+            <div class="bib-title">Quantum Field Theory and the Standard Model</div>
+            <div class="bib-authors">Matthew D. Schwartz</div>
+            <div class="bib-pub">Cambridge University Press · ISBN 978-1-107-03473-0</div>
+            <div class="bib-role">Modern computational companion to Weinberg: crystal-clear QED cross sections, dimensional regularization, \(\MSbar\), IR safety, EFT matching, and 1-loop QCD.</div>
+            <div class="bib-actions">
+              <button class="doc-link" type="button" data-copy-bib="schwartzQFTSM2014">Copy BibTeX</button>
+            </div>
+          </article>
+
+          <!-- Tier 2 Specialized References -->
+          <article class="bib-card" data-bib-status="tier2">
+            <div class="bib-head">
+              <span class="bib-abbr free">Request Tier 2 · Needed Wk 25</span>
+              <span class="bib-year">Q3–Q4 · 2016</span>
+            </div>
+            <div class="bib-title">Perturbative Algebraic Quantum Field Theory</div>
+            <div class="bib-authors">Kasia Rejzner</div>
+            <div class="bib-pub">Springer · ISBN 978-3-319-25899-7</div>
+            <div class="bib-role">Primary guide to wavefront sets, Steinmann scaling degree, cutoff-free Epstein–Glaser causal renormalization, and locally covariant pAQFT.</div>
+            <div class="bib-actions">
+              <button class="doc-link" type="button" data-copy-bib="rejznerPAQFT2016">Copy BibTeX</button>
+            </div>
+          </article>
+
+          <article class="bib-card" data-bib-status="tier2">
+            <div class="bib-head">
+              <span class="bib-abbr free">Request Tier 2 · Needed Wk 19</span>
+              <span class="bib-year">Q2 · 2000</span>
+            </div>
+            <div class="bib-title">PCT, Spin and Statistics, and All That</div>
+            <div class="bib-authors">Raymond F. Streater &amp; Arthur S. Wightman</div>
+            <div class="bib-pub">Princeton University Press · ISBN 978-0-691-07062-9</div>
+            <div class="bib-role">Concise classic on tempered distributions, Wightman axioms, complex Lorentz tubes, Jost points, CPT, and Spin–Statistics (complemented by Zeidler Vol. I).</div>
+            <div class="bib-actions">
+              <button class="doc-link" type="button" data-copy-bib="streaterWightmanPCT2000">Copy BibTeX</button>
+            </div>
+          </article>
+
+          <article class="bib-card" data-bib-status="tier2">
+            <div class="bib-head">
+              <span class="bib-abbr free">Request Tier 2 · Needed Wk 46</span>
+              <span class="bib-year">Q4 · 1994</span>
+            </div>
+            <div class="bib-title">Quantum Field Theory in Curved Spacetime and Black Hole Thermodynamics</div>
+            <div class="bib-authors">Robert M. Wald</div>
+            <div class="bib-pub">University of Chicago Press · ISBN 978-0-226-87027-4</div>
+            <div class="bib-role">Upgrades Birrell &amp; Davies (1984) to the modern algebraic curved-spacetime formulation via covariant Weyl algebras and Hadamard states.</div>
+            <div class="bib-actions">
+              <button class="doc-link" type="button" data-copy-bib="waldQFTCurvedSpacetime1994">Copy BibTeX</button>
+            </div>
+          </article>
+
+          <article class="bib-card" data-bib-status="tier2">
+            <div class="bib-head">
+              <span class="bib-abbr free">Request Tier 2 · Needed Wk 32</span>
+              <span class="bib-year">Q3–Q4 · 2020</span>
+            </div>
+            <div class="bib-title">Introduction to Effective Field Theory</div>
+            <div class="bib-authors">Cliff P. Burgess</div>
+            <div class="bib-pub">Cambridge University Press · ISBN 978-0-521-19547-8</div>
+            <div class="bib-role">Systematic modern textbook covering top-down decoupling, matching, ChPT cosets, and General Relativity as a low-energy EFT.</div>
+            <div class="bib-actions">
+              <button class="doc-link" type="button" data-copy-bib="burgessIntroEFT2020">Copy BibTeX</button>
+            </div>
+          </article>
+
+          <!-- Free Open-Access arXiv Notes -->
+          <article class="bib-card" data-bib-status="arxiv">
+            <div class="bib-head">
+              <span class="bib-abbr free">Free arXiv · EFT &amp; Wilsonian RG</span>
+              <span class="bib-year">Q3 · Open Access</span>
+            </div>
+            <div class="bib-title">Introduction to Effective Field Theories (Les Houches) &amp; TASI RG Lectures</div>
+            <div class="bib-authors">Aneesh V. Manohar (2018) · Joseph Polchinski (1992)</div>
+            <div class="bib-pub">arXiv:1804.05863 [hep-ph] &amp; arXiv:hep-th/9210046</div>
+            <div class="bib-role">Fast, surgical open-access entry points to Wilsonian momentum-shell RG, EFT power counting, EOM field redefinitions, matching, and composite operator mixing.</div>
+            <div class="bib-actions">
+              <a class="doc-link pdf" href="https://arxiv.org/abs/1804.05863" target="_blank" rel="noopener">1804.05863 ↗</a>
+              <a class="doc-link pdf" href="https://arxiv.org/abs/hep-th/9210046" target="_blank" rel="noopener">9210046 ↗</a>
+              <button class="doc-link" type="button" data-copy-bib="manoharIntroEFT2018">Copy BibTeX</button>
+            </div>
+          </article>
+
+          <article class="bib-card" data-bib-status="arxiv">
+            <div class="bib-head">
+              <span class="bib-abbr free">Free arXiv · AQFT &amp; Anomalies</span>
+              <span class="bib-year">Q2–Q4 · Open Access</span>
+            </div>
+            <div class="bib-title">Algebraic Quantum Field Theory — An Introduction &amp; Lectures on Anomalies</div>
+            <div class="bib-authors">C. J. Fewster &amp; K. Rejzner (2019) · Adel Bilal (2008)</div>
+            <div class="bib-pub">arXiv:1904.04051 [math-ph] &amp; arXiv:0802.0634 [hep-th]</div>
+            <div class="bib-role">Concise open-access lecture notes introducing Haag–Kastler nets, curved-space Weyl algebras, wavefront sets, ABJ/Fujikawa anomalies, and Atiyah–Singer index geometry.</div>
+            <div class="bib-actions">
+              <a class="doc-link pdf" href="https://arxiv.org/abs/1904.04051" target="_blank" rel="noopener">1904.04051 ↗</a>
+              <a class="doc-link pdf" href="https://arxiv.org/abs/0802.0634" target="_blank" rel="noopener">0802.0634 ↗</a>
+              <button class="doc-link" type="button" data-copy-bib="fewsterRejznerAQFT2019">Copy BibTeX</button>
+            </div>
+          </article>
+        </div>
+
+        <p id="bib-empty" class="empty-state">
+          No bibliography entries match your filter or search query.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/img/emblem.svg" alt="Road to QFT Emblem" width="44" height="44" />
+        <div>
+          <strong>The Road to Quantum Field Theory</strong> · Dual-Lens Graduate Study Cohort<br />
+          <span style="opacity: 0.82;">
+            Coordinated by Julian L. Avila-Martinez &amp; Physics Fellows · Algebraic/Geometric × Symmetry/EFT
+          </span>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="docs/road-to-qft-guide.pdf" class="footer-link" target="_blank" rel="noopener">Study Guide PDF</a>
+        <a href="https://github.com/Julian-L-Avila/Road-to-QFT" class="footer-link" target="_blank" rel="noopener">GitHub Repo</a>
+        <a href="https://julian-l-avila.github.io/Clifford-Seminar-Group/" class="footer-link" target="_blank" rel="noopener">Clifford Seminar Group</a>
+        <a href="https://julian-l-avila.github.io/JulianLAvila/" class="footer-link" target="_blank" rel="noopener">Julian L. Avila-Martinez</a>
+        <a href="bibliography/references.bib" class="footer-link">BibTeX</a>
+        <a href="sitemap.xml" class="footer-link">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

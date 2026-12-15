@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <linearGradient id="emblemBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1B365D" />
+      <stop offset="100%" stop-color="#0D1D35" />
+    </linearGradient>
+    <linearGradient id="diamondFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00A896" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#7CE8DC" stop-opacity="0.10" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Monograph Frame -->
+  <rect x="0" y="0" width="240" height="240" fill="url(#emblemBg)" />
+  <rect x="10" y="10" width="220" height="220" fill="none" stroke="#CBD5E1" stroke-opacity="0.35" stroke-width="1.4" />
+  <rect x="15" y="15" width="210" height="210" fill="none" stroke="#00A896" stroke-opacity="0.5" stroke-width="0.9" />
+
+  <!-- Minkowski Lightcone Axes (Lens A: Causal Structure & Haag-Kastler Diamond) -->
+  <line x1="36" y1="28" x2="204" y2="180" stroke="#7CE8DC" stroke-opacity="0.38" stroke-width="1.6" />
+  <line x1="204" y1="28" x2="36" y2="180" stroke="#7CE8DC" stroke-opacity="0.38" stroke-width="1.6" />
+
+  <!-- Causal Diamond O -> A(O) -->
+  <polygon points="120,40 176,104 120,168 64,104" fill="url(#diamondFill)" stroke="#5CE1D2" stroke-width="2.2" />
+
+  <!-- Lens B: 1-Loop / RG Vertex & Propagator Lines -->
+  <line x1="34" y1="104" x2="88" y2="104" stroke="#F4A261" stroke-width="2.4" stroke-dasharray="5 3.5" />
+  <line x1="152" y1="104" x2="206" y2="104" stroke="#F4A261" stroke-width="2.4" stroke-dasharray="5 3.5" />
+  <circle cx="120" cy="104" r="32" fill="none" stroke="#F4A261" stroke-width="2.6" />
+  <circle cx="88" cy="104" r="4.5" fill="#F8D675" />
+  <circle cx="152" cy="104" r="4.5" fill="#F8D675" />
+  <circle cx="120" cy="40" r="3.6" fill="#7CE8DC" />
+  <circle cx="120" cy="168" r="3.6" fill="#7CE8DC" />
+
+  <!-- Center Algebraic Symbol -->
+  <text x="120" y="111" text-anchor="middle" font-family="DejaVu Serif, Georgia, serif" font-style="italic" font-size="22" font-weight="700" fill="#FFFFFF">A × Γ</text>
+
+  <!-- Bottom Dual-Lens Color Strip & Title -->
+  <rect x="24" y="185" width="96" height="4" fill="#00A896" />
+  <rect x="120" y="185" width="96" height="4" fill="#D96B38" />
+  <text x="120" y="211" text-anchor="middle" font-family="DejaVu Serif, Georgia, serif" font-size="18" font-weight="700" letter-spacing="1.6" fill="#FFFFFF">ROAD TO QFT</text>
+</svg>
